@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Cuối HK1 - GDKT & Pháp Luật 12 (2026 - 2027)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .question-card {
+            scroll-margin-top: 88px;
+        }
+        .option-btn {
+            transition: all 0.15s ease-in-out;
+        }
+        .option-btn:active {
+            transform: scale(0.995);
+        }
+        @keyframes pulseHighlight {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+            50% { box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.25); }
+        }
+        .highlight-card {
+            animation: pulseHighlight 1.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-100 selection:text-brand-800">
+
+    <!-- STICKY TOP NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Brand / Title -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-bold text-gray-900 truncate">GDKT & Pháp Luật 12</h1>
+                    <p class="text-[11px] sm:text-xs text-gray-500 truncate">Đề cương Cuối HK1 (2026 - 2027)</p>
+                </div>
+            </div>
+
+            <!-- Live Stats & Timer -->
+            <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+                <!-- Progress Pill -->
+                <div class="hidden md:flex items-center gap-2 bg-gray-100 px-3 py-1.5 rounded-full text-xs font-semibold text-gray-700">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600"></i>
+                    <span id="nav-progress-text">0 / 121 câu</span>
+                </div>
+
+                <!-- Timer -->
+                <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200/80 text-amber-800 px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold tabular-nums">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-600"></i>
+                    <span id="timer-display">00:00</span>
+                </div>
+
+                <!-- Settings / Config Toggle -->
+                <button onclick="toggleConfigModal(true)" class="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition flex items-center gap-1.5 text-xs sm:text-sm font-semibold" title="Cấu hình đề thi">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Tùy chọn</span>
+                </button>
+
+                <!-- Submit Button (Top) -->
+                <button id="top-submit-btn" onclick="confirmSubmitQuiz()" class="px-3 sm:px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                    <i data-lucide="send" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                    <span>Nộp bài</span>
+                </button>
+            </div>
+        </div>
+        <!-- Top thin progress bar -->
+        <div class="w-full h-1 bg-gray-100">
+            <div id="top-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col lg:flex-row gap-6">
+
+        <!-- LEFT / CENTER: FORM & QUESTIONS AREA -->
+        <div class="flex-1 min-w-0 space-y-5">
+
+            <!-- GOOGLE FORMS STYLE HEADER BANNER -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="h-2.5 bg-gradient-to-r from-brand-600 via-indigo-500 to-purple-600"></div>
+                <div class="p-4 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            Năm học 2026 – 2027
+                        </span>
+                        <span id="active-mode-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Chế độ: Thi thử (Chấm khi nộp)
+                        </span>
+                    </div>
+                    <h2 class="text-lg sm:text-2xl font-extrabold text-gray-900 leading-snug">
+                        ĐỀ CƯƠNG ÔN TẬP CUỐI HỌC KÌ I – MÔN GIÁO DỤC KINH TẾ VÀ PHÁP LUẬT LỚP 12
+                    </h2>
+                    <p class="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        Hệ thống trắc nghiệm trực tuyến đầy đủ <strong>121 câu hỏi</strong> (101 câu Trắc nghiệm nhiều phương án lựa chọn & 20 câu Trắc nghiệm Đúng – Sai). Tự động lưu tiến độ làm bài và chấm điểm theo chuẩn Bộ GD&ĐT.
+                    </p>
+
+                    <!-- Quick Filter / Setup Bar -->
+                    <div class="mt-4 pt-4 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Phạm vi ôn tập</label>
+                            <select id="quick-topic-select" onchange="applyQuickFilter()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-xs sm:text-sm font-medium text-gray-800 focus:border-brand-500 focus:bg-white focus:outline-none">
+                                <option value="all">Toàn bộ đề (121 câu)</option>
+                                <option value="part1">Chỉ Phần I (101 câu ABCD)</option>
+                                <option value="part2">Chỉ Phần II (20 câu Đúng/Sai)</option>
+                                <option value="1">Chủ đề 1: An sinh xã hội</option>
+                                <option value="2">Chủ đề 2: Lập kế hoạch kinh doanh</option>
+                                <option value="3">Chủ đề 3: Trách nhiệm XH của DN</option>
+                                <option value="4">Chủ đề 4: Quản lí thu, chi gia đình</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Chế độ chấm điểm</label>
+                            <select id="quick-mode-select" onchange="applyQuickFilter()" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-xs sm:text-sm font-medium text-gray-800 focus:border-brand-500 focus:bg-white focus:outline-none">
+                                <option value="exam">Thi thử (Nộp bài mới chấm)</option>
+                                <option value="practice">Luyện tập (Xem đáp án ngay)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-end">
+                            <button onclick="shuffleAndRestart()" class="w-full rounded-xl border border-gray-300 bg-white hover:bg-gray-50 px-3 py-2 text-xs sm:text-sm font-semibold text-gray-700 transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="shuffle" class="w-4 h-4 text-brand-600"></i>
+                                <span>Trộn đề & Đáp án</span>
+                            </button>
+                        </div>
+
+                        <div class="flex items-end">
+                            <button onclick="confirmResetAll()" class="w-full rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100 px-3 py-2 text-xs sm:text-sm font-semibold text-rose-700 transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                <span>Làm lại từ đầu</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCORE RESULT SUMMARY CARD (Hidden until submitted) -->
+            <div id="result-banner" class="hidden bg-white rounded-2xl shadow-md border-2 border-brand-500 overflow-hidden">
+                <div class="bg-gradient-to-r from-brand-600 to-indigo-700 px-5 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 bg-white/20 rounded-xl">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold">KẾT QUẢ BÀI KIỂM TRA</h3>
+                            <p id="result-subtitle" class="text-xs text-indigo-100">Hoàn thành bài ôn tập</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs uppercase tracking-wider text-indigo-200 block">Điểm quy đổi (Thang 10)</span>
+                        <span id="result-score-10" class="text-2xl sm:text-3xl font-extrabold">0.00</span>
+                        <span class="text-sm font-medium text-indigo-100">/ 10</span>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                        <div class="bg-gray-50 p-3 rounded-xl border border-gray-200/80">
+                            <span class="text-xs text-gray-500 block">Điểm chuẩn Bộ GD</span>
+                            <span id="result-raw-score" class="text-base sm:text-lg font-bold text-gray-900">0 / 0 đ</span>
+                        </div>
+                        <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200/80">
+                            <span class="text-xs text-emerald-700 block">Phần I (Trắc nghiệm)</span>
+                            <span id="result-p1-stats" class="text-base sm:text-lg font-bold text-emerald-800">0 / 101</span>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-xl border border-blue-200/80">
+                            <span class="text-xs text-blue-700 block">Phần II (Đúng/Sai)</span>
+                            <span id="result-p2-stats" class="text-base sm:text-lg font-bold text-blue-800">0 / 80 ý</span>
+                        </div>
+                        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200/80">
+                            <span class="text-xs text-amber-700 block">Thời gian làm bài</span>
+                            <span id="result-time-taken" class="text-base sm:text-lg font-bold text-amber-800">00:00</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="confirmResetAll()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            <span>Làm lại toàn bộ</span>
+                        </button>
+                        <button id="retry-wrong-btn" onclick="retryWrongQuestions()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                            <i data-lucide="target" class="w-4 h-4"></i>
+                            <span>Chỉ làm lại các câu sai (<span id="wrong-count-label">0</span>)</span>
+                        </button>
+                        <button onclick="filterViewAfterSubmit('wrong')" id="toggle-filter-wrong-btn" class="px-4 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                            <i data-lucide="filter" class="w-4 h-4 text-gray-500"></i>
+                            <span>Chỉ hiện câu sai</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTIONS CONTAINER -->
+            <div id="questions-container" class="space-y-4">
+                <!-- Rendered dynamically via JavaScript -->
+            </div>
+
+            <!-- BOTTOM SUBMIT ACTION -->
+            <div id="bottom-action-bar" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="text-xs sm:text-sm text-gray-600 text-center sm:text-left">
+                    Đã hoàn thành <strong id="bottom-answered-count" class="text-brand-600">0</strong> trên tổng số <strong id="bottom-total-count">121</strong> câu hỏi.
+                </div>
+                <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                        <span>Lên đầu trang</span>
+                    </button>
+                    <button id="bottom-submit-btn" onclick="confirmSubmitQuiz()" class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="check-square" class="w-4 h-4"></i>
+                        <span>Nộp bài & Chấm điểm</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDEBAR: QUESTION PALETTE (DESKTOP) -->
+        <aside class="hidden lg:block w-80 shrink-0">
+            <div class="sticky top-20 bg-white rounded-2xl shadow-sm border border-gray-200 p-4 flex flex-col max-h-[calc(100vh-6rem)]">
+                <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+                    <h3 class="text-sm font-bold text-gray-900 flex items-center gap-1.5">
+                        <i data-lucide="layout-grid" class="w-4 h-4 text-brand-600"></i>
+                        Danh sách câu hỏi
+                    </h3>
+                    <span id="sidebar-progress-badge" class="text-xs font-bold px-2 py-0.5 rounded-md bg-brand-50 text-brand-700">0/121</span>
+                </div>
+
+                <!-- Legend -->
+                <div class="grid grid-cols-2 gap-1.5 py-2.5 text-[11px] text-gray-600 border-b border-gray-100">
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-gray-100 border border-gray-300 inline-block"></span> Chưa làm</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600 inline-block"></span> Đã làm</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Đúng</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Sai / Thiếu ý</div>
+                </div>
+
+                <!-- Scrollable Grid -->
+                <div id="desktop-palette-grid" class="flex-1 overflow-y-auto py-3 pr-1 space-y-4">
+                    <!-- Palette grids rendered dynamically -->
+                </div>
+
+                <div class="pt-3 border-t border-gray-100">
+                    <button id="sidebar-submit-btn" onclick="confirmSubmitQuiz()" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition">
+                        Nộp bài ngay
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- MOBILE FLOATING BUTTON FOR QUESTION PALETTE -->
+    <button onclick="toggleMobilePalette(true)" class="lg:hidden fixed bottom-4 right-4 z-40 flex items-center gap-2 bg-gray-900/95 text-white px-4 py-3 rounded-full shadow-lg border border-gray-700 active:scale-95 transition">
+        <i data-lucide="layout-grid" class="w-4 h-4 text-brand-400"></i>
+        <span class="text-xs font-bold" id="mobile-fab-text">Bảng câu hỏi (0/121)</span>
+    </button>
+
+    <!-- MOBILE QUESTION PALETTE DRAWER -->
+    <div id="mobile-palette-modal" class="fixed inset-0 z-50 hidden lg:hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-xs" onclick="toggleMobilePalette(false)"></div>
+        <div class="absolute bottom-0 inset-x-0 bg-white rounded-t-3xl max-h-[82vh] flex flex-col shadow-2xl">
+            <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-gray-900">Bảng điều hướng câu hỏi</h3>
+                    <p class="text-xs text-gray-500">Chạm vào số câu để di chuyển nhanh</p>
+                </div>
+                <button onclick="toggleMobilePalette(false)" class="p-2 rounded-full bg-gray-100 text-gray-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="px-4 py-2 bg-gray-50 flex flex-wrap gap-3 text-[11px] text-gray-600 border-b border-gray-100">
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-white border border-gray-300 inline-block"></i> Chưa làm</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-brand-600 inline-block"></i> Đã làm</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block"></i> Đúng</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-rose-500 inline-block"></i> Sai</span>
+            </div>
+            <div id="mobile-palette-grid" class="flex-1 overflow-y-auto p-4 space-y-4">
+                <!-- Mobile palette rendered here -->
+            </div>
+            <div class="p-4 border-t border-gray-100 bg-white">
+                <button onclick="toggleMobilePalette(false); confirmSubmitQuiz();" class="w-full py-3 rounded-xl bg-brand-600 text-white text-sm font-bold shadow-sm">
+                    Nộp bài kiểm tra
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIGURATION MODAL -->
+    <div id="config-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-xs" onclick="toggleConfigModal(false)"></div>
+        <div class="relative bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-gray-100 space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <h3 class="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
+                    <i data-lucide="settings" class="w-5 h-5 text-brand-600"></i>
+                    Cấu hình bài kiểm tra
+                </h3>
+                <button onclick="toggleConfigModal(false)" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3.5 text-sm">
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">1. Chọn phạm vi câu hỏi</label>
+                    <select id="modal-topic-select" class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-gray-800 focus:border-brand-500 focus:outline-none">
+                        <option value="all">Toàn bộ đề cương (101 câu P.I + 20 câu P.II)</option>
+                        <option value="part1">Chỉ Phần I: Trắc nghiệm ABCD (101 câu)</option>
+                        <option value="part2">Chỉ Phần II: Trắc nghiệm Đúng – Sai (20 câu)</option>
+                        <option value="1">Chuyên đề 1: An sinh xã hội (23 câu P.I + 5 câu P.II)</option>
+                        <option value="2">Chuyên đề 2: Lập kế hoạch kinh doanh (22 câu P.I + 5 câu P.II)</option>
+                        <option value="3">Chuyên đề 3: Trách nhiệm XH của doanh nghiệp (28 câu P.I + 5 câu P.II)</option>
+                        <option value="4">Chuyên đề 4: Quản lí thu, chi trong gia đình (28 câu P.I + 5 câu P.II)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">2. Chế độ làm bài</label>
+                    <select id="modal-mode-select" class="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-gray-800 focus:border-brand-500 focus:outline-none">
+                        <option value="exam">Thi thử (Chấm điểm tổng hợp sau khi nộp bài)</option>
+                        <option value="practice">Luyện tập (Hiển thị đáp án & giải thích ngay khi chọn)</option>
+                    </select>
+                </div>
+
+                <div class="pt-1 space-y-2">
+                    <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="modal-shuffle-q" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                        <span class="text-gray-700 font-medium">Trộn ngẫu nhiên thứ tự câu hỏi (trong từng phần)</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="modal-shuffle-opt" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                        <span class="text-gray-700 font-medium">Trộn ngẫu nhiên thứ tự đáp án A, B, C, D (Phần I)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-gray-100 flex items-center justify-end gap-2">
+                <button onclick="toggleConfigModal(false)" class="px-4 py-2 rounded-xl border border-gray-300 text-gray-700 text-sm font-semibold hover:bg-gray-50">
+                    Đóng
+                </button>
+                <button onclick="applyModalConfig()" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm">
+                    Áp dụng cấu hình
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRMATION / MESSAGE MODAL (Replaces alert() and confirm()) -->
+    <div id="custom-dialog" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-xs" onclick="closeDialog()"></div>
+        <div class="relative bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-gray-100 text-center space-y-4">
+            <div id="dialog-icon-wrap" class="w-12 h-12 rounded-full bg-brand-50 text-brand-600 mx-auto flex items-center justify-center">
+                <i data-lucide="help-circle" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h4 id="dialog-title" class="text-base sm:text-lg font-bold text-gray-900">Xác nhận</h4>
+                <p id="dialog-message" class="mt-1.5 text-xs sm:text-sm text-gray-600 leading-relaxed">Nội dung thông báo</p>
+            </div>
+            <div id="dialog-actions" class="flex items-center justify-center gap-2.5 pt-1">
+                <button id="dialog-cancel-btn" onclick="closeDialog()" class="flex-1 py-2.5 rounded-xl border border-gray-300 text-gray-700 text-xs sm:text-sm font-semibold hover:bg-gray-50">
+                    Hủy bỏ
+                </button>
+                <button id="dialog-confirm-btn" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm">
+                    Đồng ý
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC & COMPLETE 121-QUESTION DATASET -->
+    <script>
+        // =========================================================================
+        // 1. COMPLETE DATASET: 101 MCQ (PART I) + 20 TRUE/FALSE (PART II)
+        // =========================================================================
+        const TOPICS = {
+            1: "Chủ đề 1: An sinh xã hội",
+            2: "Chủ đề 2: Lập kế hoạch kinh doanh",
+            3: "Chủ đề 3: Trách nhiệm xã hội của doanh nghiệp",
+            4: "Chủ đề 4: Quản lí thu, chi trong gia đình"
+        };
+
+        // Shared passage blocks for grouped questions
+        const PASSAGES = {
+            p1_38_39: "Đọc thông tin sau và trả lời các câu 38, 39:\nBạn N lập kế hoạch mở quán trà trái cây tươi mang đi. Theo dự toán tài chính, tổng chi phí cố định hằng tháng (thuê mặt bằng, khấu hao máy móc, lương nhân viên cố định) là 18.000.000 đồng; chi phí biến đổi (trà, trái cây tươi, cốc, ống hút) cho mỗi ly là 15.000 đồng và giá bán trung bình là 35.000 đồng/ly. Giả sử không có chi phí nào khác và toàn bộ sản phẩm làm ra đều được bán với giá trên.",
+            p1_65_67: "Đọc thông tin sau và trả lời các câu 65, 66, 67:\nDoanh nghiệp G hoạt động trong ngành sản xuất phân bón hoá học. Doanh nghiệp chú trọng xây dựng hệ thống xử lí nước thải theo công nghệ tiên tiến nhất và luôn tuân thủ mọi quy định về an toàn trong sản xuất đồng thời doanh nghiệp luôn quan tâm tạo việc làm, trả lương, thưởng xứng đáng cho người lao động. Sản phẩm của doanh nghiệp có chất lượng bảo đảm và có kèm theo bản hướng dẫn quy trình sử dụng để bảo đảm cho người tiêu dùng. Doanh nghiệp còn cử một số kỹ sư của mình đến các vùng trồng lúa và cây ăn quả để tư vấn, hướng dẫn người nông dân quy trình sử dụng phân bón an toàn và đạt hiệu quả cao.",
+            p1_84_86: "Đọc thông tin sau và trả lời các câu 84, 85, 86:\nGia đình anh H và chị T có tổng thu nhập cố định hằng tháng là 30 triệu đồng. Để ổn định tài chính, vợ chồng anh H thống nhất áp dụng quy tắc quản lí chi tiêu 50/30/20: dành 50% thu nhập cho các nhu cầu thiết yếu, 30% cho các nhu cầu linh hoạt và 20% gửi tiết kiệm để lập quỹ dự phòng khẩn cấp. Giả sử quỹ dự phòng ban đầu bằng 0, không tính lãi và tiền tiết kiệm được gửi vào cuối mỗi tháng. Gia đình đặt mục tiêu quỹ dự phòng khẩn cấp phải đạt mức tối thiểu bằng 5 tháng chi tiêu thiết yếu theo kế hoạch.",
+            p1_90_92: "Đọc thông tin sau và trả lời các câu 90, 91, 92:\nGia đình anh Đ và chị M có tổng thu nhập ròng hằng tháng là 35.000.000 đồng. Hai vợ chồng thống nhất vận dụng linh hoạt quy tắc 50/30/20: dành 50% cho nhu cầu thiết yếu, 30% cho dự phòng, tiết kiệm và đầu tư, 20% cho vui chơi, giải trí. Hiện tại, gia đình đã có sẵn 28.000.000 đồng trong tài khoản tiết kiệm và đặt mục tiêu xây dựng quỹ dự phòng khẩn cấp bằng 4 tháng chi tiêu thiết yếu.",
+            p1_100_101: "Đọc thông tin sau và trả lời các câu 100, 101:\nDo hoạt động kinh doanh gặp khó khăn, thu nhập từ cửa hàng của gia đình anh H giảm, làm tổng thu nhập hằng tháng thấp hơn mức dự kiến. Tuy nhiên, gia đình vẫn duy trì mức chi cho mua sắm và giải trí như trước. Cuối tháng, số tiền còn lại không đủ trang trải các khoản chi thiết yếu nên gia đình phải vay để bù phần thiếu hụt."
+        };
+
+        // PART I: 101 Multiple Choice Questions (ans: 0=A, 1=B, 2=C, 3=D)
+        const PART1_DATA = [
+            // --- CHỦ ĐỀ 1: AN SINH XÃ HỘI (Câu 1 - 23) ---
+            { id: "p1_1", num: 1, topic: 1, q: "Nội dung nào dưới đây không phản ánh vai trò của chính sách an sinh xã hội?", opts: ["Thúc đẩy lạm phát, thất nghiệp.", "Thu hẹp khoảng cách giàu nghèo.", "Góp phần xóa đói giảm nghèo.", "Phân phối lại thu nhập xã hội."], ans: 0, exp: "An sinh xã hội giúp ổn định đời sống, giảm thất nghiệp chứ không thúc đẩy lạm phát, thất nghiệp." },
+            { id: "p1_2", num: 2, topic: 1, q: "Nội dung nào dưới đây không thể hiện nội dung của chính sách an sinh xã hội về bảo hiểm ở nước ta?", opts: ["Trợ cấp xóa nhà tạm.", "Trợ cấp tai nạn lao động.", "Trợ cấp ốm đau.", "Trợ cấp thai sản."], ans: 0, exp: "Trợ cấp xóa nhà tạm thuộc chính sách trợ giúp xã hội / dịch vụ xã hội cơ bản, không thuộc bảo hiểm." },
+            { id: "p1_3", num: 3, topic: 1, q: "Gia đình anh K thuộc diện hộ nghèo, có hai con đang trong độ tuổi đi học. Sau khi được địa phương hỗ trợ vay vốn ưu đãi, hướng dẫn kỹ thuật chăn nuôi và giới thiệu việc làm cho vợ, gia đình anh đã có thu nhập ổn định, từng bước cải thiện đời sống. Nội dung nào dưới đây thể hiện rõ nhất ý nghĩa của chính sách an sinh xã hội trong tình huống trên?", opts: ["Tạo điều kiện để gia đình chủ động vươn lên, cải thiện thu nhập và giảm nghèo bền vững.", "Bảo đảm gia đình được nhận trợ cấp thường xuyên mà không cần tham gia lao động.", "Giúp gia đình chuyển toàn bộ trách nhiệm bảo đảm cuộc sống sang Nhà nước.", "Ưu tiên phân phối nguồn lực xã hội cho những hộ gia đình có thu nhập cao."], ans: 0 },
+            { id: "p1_4", num: 4, topic: 1, q: "Việc Nhà nước thực hiện tốt các chính sách an sinh xã hội có ý nghĩa như thế nào đối với sự phát triển kinh tế của đất nước?", opts: ["Tạo ra sự bình đẳng tuyệt đối về thu nhập giữa mọi tầng lớp dân cư.", "Góp phần ổn định đời sống nhân dân, tạo động lực thúc đẩy tăng trưởng kinh tế bền vững.", "Xóa bỏ hoàn toàn sự phân hóa giàu nghèo giữa các vùng miền ngay lập tức.", "Thay thế toàn bộ vai trò của thị trường trong việc phân phối nguồn lực xã hội."], ans: 1 },
+            { id: "p1_5", num: 5, topic: 1, q: "Chính sách bảo hiểm y tế toàn dân giữ vai trò quan trọng đối với mỗi người dân vì giúp họ", opts: ["được miễn phí hoàn toàn mọi chi phí thẩm mỹ và chăm sóc sắc đẹp.", "giảm bớt gánh nặng tài chính khi không may gặp rủi ro về ốm đau, bệnh tật.", "được nhận trợ cấp thất nghiệp hằng tháng khi nghỉ việc tại doanh nghiệp.", "có nguồn thu nhập thay thế khi hết tuổi lao động theo quy định pháp luật."], ans: 1 },
+            { id: "p1_6", num: 6, topic: 1, q: "Tại sao trong hệ thống an sinh xã hội, chính sách hỗ trợ việc làm và giảm nghèo được coi là giải pháp mang tính bền vững?", opts: ["Vì giúp người dân được nhận tiền trợ cấp trực tiếp suốt đời mà không cần lao động.", "Vì tạo điều kiện để người dân tự tạo ra thu nhập, chủ động vươn lên thoát nghèo.", "Vì giúp doanh nghiệp không phải đóng bảo hiểm xã hội cho người lao động nghèo.", "Vì làm giảm số lượng người tham gia lực lượng lao động của quốc gia."], ans: 1 },
+            { id: "p1_7", num: 7, topic: 1, q: "Sau khi tốt nghiệp đại học và ký hợp đồng lao động không xác định thời hạn với công ty X, anh H chủ động tìm hiểu và yêu cầu bộ phận nhân sự hoàn tất thủ tục tham gia bảo hiểm xã hội bắt buộc cho mình. Việc làm của anh H thể hiện trách nhiệm nào của công dân về an sinh xã hội?", opts: ["Tố cáo các hành vi gian lận quỹ bảo trợ xã hội.", "Tuyên truyền người thân không tham gia bảo hiểm tự nguyện.", "Thực hiện đúng quyền và nghĩa vụ tham gia hệ thống an sinh xã hội.", "Trực tiếp ban hành các chính sách trợ giúp xã hội tại địa phương."], ans: 2 },
+            { id: "p1_8", num: 8, topic: 1, q: "Hưởng ứng phong trào \"Cả nước chung tay vì người nghèo\" do Mặt trận Tổ quốc phát động, tập thể lớp 12A đã quyên góp sách vở và quần áo ấm gửi tặng học sinh vùng cao bị ảnh hưởng bởi lũ lụt. Hành động này của lớp 12A góp phần thực hiện chính sách nào sau đây?", opts: ["Chính sách bảo hiểm thất nghiệp.", "Chính sách trợ giúp xã hội.", "Chính sách bảo hiểm xã hội bắt buộc.", "Chính sách tín dụng ưu đãi xuất khẩu."], ans: 1 },
+            { id: "p1_9", num: 9, topic: 1, q: "Hệ thống các chính sách can thiệp của Nhà nước và các lực lượng xã hội thực hiện nhằm giảm mức độ nghèo đói, nâng cao năng lực tự bảo vệ của người dân trước các rủi ro giảm hoặc mất thu nhập được gọi là gì?", opts: ["Tăng trưởng kinh tế.", "An sinh xã hội.", "Bảo hiểm thương mại.", "Kinh doanh tiền tệ."], ans: 1 },
+            { id: "p1_10", num: 10, topic: 1, q: "Trong hệ thống an sinh xã hội ở Việt Nam, chính sách nào sau đây hoạt động dựa trên sự đóng góp của người lao động và người sử dụng lao động để bù đắp thu nhập khi ốm đau, thai sản, nghỉ hưu?", opts: ["Trợ giúp xã hội đột xuất.", "Bảo hiểm xã hội.", "Dịch vụ xã hội cơ bản.", "Cứu trợ thiên tai khẩn cấp."], ans: 1 },
+            { id: "p1_11", num: 11, topic: 1, q: "Địa phương K cấp phát lương thực khẩn cấp và hỗ trợ tiền mặt cho các hộ dân bị sập nhà do bão lũ. Hoạt động này thuộc chính sách nào trong hệ thống an sinh xã hội?", opts: ["Bảo hiểm thất nghiệp.", "Trợ giúp xã hội đột xuất.", "Bảo hiểm y tế tự nguyện.", "Tín dụng ưu đãi giải quyết việc làm."], ans: 1 },
+            { id: "p1_12", num: 12, topic: 1, q: "Điểm khác biệt cơ bản giữa chính sách bảo hiểm xã hội và chính sách trợ giúp xã hội là gì?", opts: ["Bảo hiểm xã hội dựa trên sự đóng góp của người tham gia, còn trợ giúp xã hội chủ yếu từ ngân sách nhà nước và nguồn huy động xã hội.", "Bảo hiểm xã hội chỉ dành cho người thu nhập khá, còn trợ giúp xã hội dành cho người yếu thế.", "Người nhận trợ giúp xã hội phải đóng phí định kì hằng tháng, còn bảo hiểm xã hội thì không.", "Bảo hiểm xã hội do tư nhân quản lí hoàn toàn, còn trợ giúp xã hội do nhà nước chi trả."], ans: 0 },
+            { id: "p1_13", num: 13, topic: 1, q: "Việc Nhà nước hỗ trợ tín dụng ưu đãi cho hộ cận nghèo phát triển sản xuất và tổ chức đào tạo nghề miễn phí cho lao động nông thôn thuộc trụ cột nào trong hệ thống an sinh xã hội?", opts: ["Chính sách bảo hiểm xã hội bắt buộc.", "Chính sách bảo hiểm y tế hộ gia đình.", "Chính sách cứu trợ xã hội đột xuất.", "Chính sách việc làm, thu nhập và giảm nghèo."], ans: 3 },
+            { id: "p1_14", num: 14, topic: 1, q: "Chính sách bảo đảm các dịch vụ xã hội cơ bản bao gồm những dịch vụ nào sau đây?", opts: ["Bảo đảm người dân được tiếp cận các dịch vụ cơ bản về giáo dục, y tế, nhà ở, nước sạch và thông tin.", "Bảo đảm cho mọi công dân có thể tiếp cận dịch vụ chăm sóc sức khỏe.", "Cung cấp các dịch vụ y tế và nhà ở cho các gia đình nghèo.", "Tạo điều kiện cho các tổ chức giúp đỡ người nghèo trong cộng đồng."], ans: 0 },
+            { id: "p1_15", num: 15, topic: 1, q: "Chính sách bảo đảm các dịch vụ xã hội cơ bản đặc biệt quan tâm hỗ trợ những đối tượng nào sau đây?", opts: ["Các tổ chức, doanh nghiệp.", "Những người có thu nhập cao.", "Các đối tượng yếu thế trong xã hội như người nghèo, người cao tuổi, trẻ em.", "Các học sinh trong trường học."], ans: 2 },
+            { id: "p1_16", num: 16, topic: 1, q: "Chính sách an sinh xã hội có vai trò quan trọng nào đối với sự phát triển xã hội?", opts: ["Bảo đảm các công ty bảo hiểm có thể kinh doanh hiệu quả.", "Giúp giảm nghèo và ổn định đời sống cho mọi thành viên trong xã hội.", "Tăng trưởng GDP quốc gia nhanh chóng.", "Giảm thiểu các cuộc khủng hoảng tài chính toàn cầu."], ans: 1 },
+            { id: "p1_17", num: 17, topic: 1, q: "Mục tiêu của chính sách bảo hiểm xã hội là gì?", opts: ["Giảm tỉ lệ thất nghiệp và tạo việc làm cho người lao động.", "Bảo vệ tài chính cho người lao động khi gặp phải các sự kiện như ốm đau, tai nạn lao động.", "Cung cấp dịch vụ giáo dục miễn phí cho người lao động.", "Tăng cường các khoản trợ cấp cho doanh nghiệp."], ans: 1 },
+            { id: "p1_18", num: 18, topic: 1, q: "Cho các nhận định sau về an sinh xã hội:\n1. Chính sách bảo hiểm là một trụ cột của hệ thống an sinh xã hội.\n2. Những người vi phạm pháp luật không được hưởng an sinh xã hội.\n3. Mọi thành viên trong xã hội đều có quyền hưởng an sinh xã hội.\n4. An sinh xã hội chỉ nhằm bảo đảm cuộc sống cho các thành viên yếu thế trong xã hội.\n5. An sinh xã hội là công cụ để phân phối lại thu nhập giữa các thành viên trong xã hội, góp phần bảo đảm công bằng xã hội.\nNhững nhận định nào trên đây là đúng?", opts: ["Nhận định 2, 3, 5.", "Nhận định 2, 3, 4.", "Nhận định 1, 2, 3.", "Nhận định 1, 3, 5."], ans: 3, exp: "Các nhận định đúng là 1, 3, 5. Nhận định 2 sai (mọi công dân đều có quyền); nhận định 4 sai (an sinh xã hội bảo vệ mọi thành viên trước rủi ro, không chỉ riêng nhóm yếu thế)." },
+            { id: "p1_19", num: 19, topic: 1, q: "Yếu tố dân số nào sau đây khiến các quốc gia ngày càng quan tâm đến việc bảo đảm an sinh xã hội?", opts: ["Tranh chấp thương mại giữa Mỹ và Trung Quốc.", "Tốc độ già hóa dân số diễn ra nhanh chóng.", "Cạnh tranh giữa các nước trong lĩnh vực kinh tế.", "Sự phát triển của công nghệ thông tin."], ans: 1 },
+            { id: "p1_20", num: 20, topic: 1, q: "Việc thực hiện tốt các chính sách an sinh xã hội có vai trò quan trọng trong việc", opts: ["giải quyết triệt để các mâu thuẫn, bất bình đẳng trong xã hội.", "giữ vững ổn định chính trị, xã hội và củng cố quốc phòng, an ninh.", "xóa bỏ hoàn toàn sự chênh lệch về điều kiện sống giữa các vùng, miền.", "xóa bỏ hoàn toàn chênh lệch giàu – nghèo giữa các nhóm dân cư."], ans: 1 },
+            { id: "p1_21", num: 21, topic: 1, q: "Mục đích trực tiếp của chính sách an sinh xã hội trong việc bảo vệ thu nhập của người dân là gì?", opts: ["Góp phần phát triển kinh tế - xã hội.", "Góp phần ổn định thể chế chính trị, giúp ổn định trật tự xã hội.", "Trợ giúp những người có nguy cơ bị mất thu nhập hoặc không thể tự mình tạo ra thu nhập do các nguyên nhân khác nhau.", "Giúp đỡ những người không tham gia thị trường lao động, không tạo ra được thu nhập vì lí do chủ quan của người lao động."], ans: 2 },
+            { id: "p1_22", num: 22, topic: 1, q: "Sau một đợt mưa bão, nhiều hộ gia đình tại địa phương bị thiệt hại về nhà cửa và tài sản. Nhằm góp phần thực hiện chính sách an sinh xã hội, hành động nào sau đây thể hiện trách nhiệm phù hợp của công dân?", opts: ["Chờ chính quyền địa phương hỗ trợ vì bản thân không có trách nhiệm tham gia.", "Tham gia các hoạt động quyên góp, hỗ trợ nhu yếu phẩm phù hợp với điều kiện của bản thân.", "Tự ý đến khu vực bị thiên tai để hỗ trợ mà không cần quan tâm đến hướng dẫn của lực lượng chức năng.", "Chỉ hỗ trợ những gia đình có quan hệ thân thiết với mình."], ans: 1 },
+            { id: "p1_23", num: 23, topic: 1, q: "Sau khi tốt nghiệp, N phát hiện một số bạn bè làm việc tại doanh nghiệp nhưng không được tham gia bảo hiểm xã hội theo quy định. N đã tìm hiểu pháp luật và hướng dẫn các bạn liên hệ cơ quan chức năng để bảo vệ quyền lợi. Hành động của N thể hiện điều gì?", opts: ["Chủ động thực hiện và vận động người khác thực hiện chính sách an sinh xã hội.", "Chuyển trách nhiệm bảo đảm an sinh xã hội từ Nhà nước sang người lao động.", "Tự ý can thiệp vào hoạt động quản lí và sử dụng lao động của doanh nghiệp.", "Chỉ quan tâm đến quyền lợi cá nhân mà không chú trọng lợi ích cộng đồng."], ans: 0 },
+
+            // --- CHỦ ĐỀ 2: LẬP KẾ HOẠCH KINH DOANH (Câu 24 - 45) ---
+            { id: "p1_24", num: 24, topic: 2, q: "Khi phân tích yếu tố tài chính để thực hiện ý tưởng kinh doanh, chủ thể cần phải phân tích nội dung nào dưới đây?", opts: ["Số vốn hiện có.", "Số lượng khách hàng.", "Số lượng đối thủ cạnh tranh.", "Trình độ chuyên môn của nhân viên."], ans: 0 },
+            { id: "p1_25", num: 25, topic: 2, q: "Bạn A dự định kinh doanh trà tắc. Mỗi ngày, bạn dự kiến bán 40 ly trà tắc với giá 10.000 đồng/ly. Chi phí nguyên liệu mỗi ngày là 200.000 đồng. Giả sử không có chi phí nào khác. Nếu bán hết số lượng dự kiến, lợi nhuận mỗi ngày của bạn A là bao nhiêu?", opts: ["100.000 đồng.", "200.000 đồng.", "300.000 đồng.", "400.000 đồng."], ans: 1, exp: "Doanh thu = 40 × 10.000 = 400.000đ. Lợi nhuận = 400.000 - 200.000 = 200.000 đồng." },
+            { id: "p1_26", num: 26, topic: 2, q: "Anh M lập kế hoạch kinh doanh một sản phẩm với giá bán là 200.000 đồng/sản phẩm, chi phí biến đổi là 120.000 đồng/sản phẩm và chi phí cố định là 40.000.000 đồng/tháng. Giả sử toàn bộ sản phẩm sản xuất ra đều được tiêu thụ hết và không có chi phí nào khác. Như vậy, để đạt lợi nhuận ít nhất 20.000.000 đồng/tháng, thì anh M cần bán tối thiểu bao nhiêu sản phẩm?", opts: ["500 sản phẩm.", "750 sản phẩm.", "650 sản phẩm.", "600 sản phẩm."], ans: 1, exp: "Lãi gộp/sp = 200.000 - 120.000 = 80.000đ. Để bù 40tr chi phí cố định + 20tr lợi nhuận = 60tr cần bán: 60.000.000 / 80.000 = 750 sản phẩm." },
+            { id: "p1_27", num: 27, topic: 2, q: "Một cơ sở H dự kiến bán 2.000 sản phẩm/tháng với giá 80.000 đồng/sản phẩm. Tổng chi phí dự kiến là 130.000.000 đồng/tháng. Nếu bán đủ số lượng thì lợi nhuận dự kiến cơ sở H sẽ thu được là bao nhiêu?", opts: ["50.000.000 đồng.", "40.000.000 đồng.", "30.000.000 đồng.", "20.000.000 đồng."], ans: 2, exp: "Doanh thu = 2.000 × 80.000 = 160.000.000đ. Lợi nhuận = 160.000.000 - 130.000.000 = 30.000.000 đồng." },
+            { id: "p1_28", num: 28, topic: 2, q: "Khi mở quán cà phê, anh Q đặt mục tiêu doanh thu đạt khoảng 180 triệu đồng/tháng, sau 3 tháng hoạt động quán thu hồi đủ vốn và bắt đầu có lợi nhuận. Anh Q đã đặt mục tiêu kinh doanh ở nội dung nào dưới đây?", opts: ["đối tác.", "thị trường.", "sản phẩm.", "tài chính."], ans: 3 },
+            { id: "p1_29", num: 29, topic: 2, q: "Khi phân tích yếu tố nhân sự để thực hiện ý tưởng kinh doanh, chủ thể không cần phải phân tích nội dung nào dưới đây?", opts: ["Số lượng nhân sự.", "Chất lượng nhân sự.", "Kỹ năng, chuyên môn.", "Quan hệ gia đình."], ans: 3 },
+            { id: "p1_30", num: 30, topic: 2, q: "Nội dung nào sau đây không thuộc nội dung cơ bản của một bản kế hoạch kinh doanh?", opts: ["Định hướng, ý tưởng kinh doanh.", "Mục tiêu kinh doanh.", "Phân tích các điều kiện thực hiện ý tưởng kinh doanh.", "Quyết định xử phạt vi phạm hành chính đối với đối thủ cạnh tranh."], ans: 3 },
+            { id: "p1_31", num: 31, topic: 2, q: "Trong bản kế hoạch kinh doanh, việc xác định rõ khách hàng mục tiêu, đối thủ cạnh tranh và nhu cầu thị trường thuộc nội dung nào dưới đây?", opts: ["Kế hoạch nhân sự và tiền lương.", "Phân tích các điều kiện thực hiện ý tưởng kinh doanh.", "Dự toán chi phí pháp lí.", "Đánh giá tác động môi trường."], ans: 1 },
+            { id: "p1_32", num: 32, topic: 2, q: "Khi lập kế hoạch kinh doanh, việc chủ thể dự kiến các tình huống bất lợi có thể xảy ra và đưa ra biện pháp khắc phục thuộc nội dung nào?", opts: ["Xác định ý tưởng kinh doanh.", "Phân tích rủi ro và biện pháp xử lí.", "Xây dựng chiến lược quảng bá thương hiệu.", "Xác định sứ mệnh của doanh nghiệp."], ans: 1 },
+            { id: "p1_33", num: 33, topic: 2, q: "Nhận thấy nhu cầu sử dụng đồ uống lành mạnh của học sinh và nhân viên văn phòng quanh khu vực trường học rất cao, bạn M dự định mở một quầy bán nước ép trái cây tươi nguyên chất với vốn đầu tư 15 triệu đồng. Nội dung bạn M vừa xác định tương ứng với bước nào trong quy trình lập kế hoạch kinh doanh?", opts: ["Đánh giá cơ hội và rủi ro thị trường.", "Xác định ý tưởng kinh doanh.", "Lập kế hoạch tổ chức nhân sự.", "Triển khai hoạt động bán hàng."], ans: 1 },
+            { id: "p1_34", num: 34, topic: 2, q: "Khi lập kế hoạch kinh doanh cửa hàng phụ kiện thủ công, chị K đặt mục tiêu: \"Trong 6 tháng đầu hoạt động, đạt doanh thu 30 triệu đồng/tháng và thu hút được 500 khách hàng thân thiết\". Mục tiêu của chị K đã đáp ứng tiêu chí nào khi xác định mục tiêu kinh doanh?", opts: ["Mơ hồ, mang tính định tính chung chung.", "Cụ thể, đo lường được và có thời hạn rõ ràng.", "Vượt quá khả năng thực hiện của quy mô hộ kinh doanh.", "Chỉ tập trung vào lợi ích xã hội mà bỏ qua yếu tố tài chính."], ans: 1 },
+            { id: "p1_35", num: 35, topic: 2, q: "Anh T lập kế hoạch mở tiệm sửa chữa xe máy gần khu công nghiệp. Tuy nhiên, sau khi khảo sát thực tế, anh nhận thấy khu vực này đã có 6 tiệm sửa xe hoạt động lâu năm với lượng khách ổn định, trong khi dịch vụ rửa xe và chăm sóc xe nhanh lại chưa có. Anh T quyết định điều chỉnh kế hoạch sang mở trung tâm rửa và chăm sóc xe công nghệ cao. Việc điều chỉnh của anh T dựa trên cơ sở nào?", opts: ["Sở thích cá nhân thay đổi theo cảm tính.", "Kết quả phân tích thị trường và đối thủ cạnh tranh.", "Áp lực từ cơ quan quản lí thuế địa phương.", "Nguồn vốn đầu tư bị cắt giảm đột ngột."], ans: 1 },
+            { id: "p1_36", num: 36, topic: 2, q: "Bước đầu tiên và mang tính nền tảng trong quy trình lập kế hoạch kinh doanh là gì?", opts: ["Xác định ý tưởng kinh doanh.", "Thanh lí tài sản cố định của doanh nghiệp.", "Quyết toán thuế thu nhập cuối năm.", "Xử lí kỉ luật người lao động vi phạm."], ans: 0 },
+            { id: "p1_37", num: 37, topic: 2, q: "Anh H dự định mở xưởng mộc nội thất nhưng nhận thấy vốn tự có chỉ đủ mua 50% máy móc cần thiết. Anh H quyết định thuê lại một phần máy móc theo tháng thay vì mua mới toàn bộ. Quyết định này thể hiện bước nào trong lập kế hoạch kinh doanh?", opts: ["Xác định ý tưởng kinh doanh ban đầu.", "Phân tích điều kiện thực hiện ý tưởng và điều chỉnh phương án cho phù hợp.", "Đánh giá kết quả kinh doanh sau một năm hoạt động.", "Thanh lí hợp đồng cung ứng nguyên liệu gỗ."], ans: 1 },
+            { id: "p1_38", num: 38, topic: 2, passage: "p1_38_39", q: "Để quán trà trái cây đạt điểm hòa vốn trong một tháng, bạn N cần bán được tối thiểu bao nhiêu ly?", opts: ["600 ly.", "515 ly.", "900 ly.", "1.200 ly."], ans: 2, exp: "Lãi gộp mỗi ly = 35.000 - 15.000 = 20.000đ. Điểm hòa vốn = Chi phí cố định / Lãi gộp = 18.000.000 / 20.000 = 900 ly." },
+            { id: "p1_39", num: 39, topic: 2, passage: "p1_38_39", q: "Khi xây dựng phương án quản lí rủi ro cho quán trà trái cây trong bản kế hoạch kinh doanh, biện pháp nào sau đây giúp bạn N ứng phó hiệu quả với rủi ro nguồn cung trái cây tươi theo mùa?", opts: ["Đa dạng hóa nhà cung cấp và dự trữ nguyên liệu phù hợp.", "Tăng lượng nhập hàng từ một nhà cung cấp quen thuộc.", "Tăng giá bán để bù đắp chi phí nguyên liệu phát sinh.", "Giảm lượng nguyên liệu sử dụng để duy trì lợi nhuận."], ans: 0 },
+            { id: "p1_40", num: 40, topic: 2, q: "Bước nào trong quá trình lập kế hoạch kinh doanh giúp chủ thể xác định những kết quả cụ thể cần đạt được trong một khoảng thời gian nhất định?", opts: ["Xác định mục tiêu kinh doanh.", "Xác định chiến lược và kế hoạch thực hiện.", "Phân tích các điều kiện thực hiện.", "Đánh giá rủi ro và biện pháp xử lí."], ans: 0 },
+            { id: "p1_41", num: 41, topic: 2, q: "Bản thiết kế tổng thể trình bày mục tiêu, chiến lược, nguồn lực và các giải pháp thực hiện hoạt động kinh doanh của chủ thể trong một khoảng thời gian nhất định được gọi là", opts: ["Kế hoạch kinh doanh.", "Hợp đồng kinh doanh.", "Giấy phép kinh doanh.", "Hợp đồng lao động mẫu."], ans: 0 },
+            { id: "p1_42", num: 42, topic: 2, q: "Sau khi xác định ý tưởng và mục tiêu kinh doanh, chủ thể cần thực hiện bước nào tiếp theo trong quy trình lập kế hoạch kinh doanh?", opts: ["Xác định định hướng, ý tưởng kinh doanh.", "Phân tích các điều kiện thực hiện ý tưởng kinh doanh.", "Xác định mục tiêu kinh doanh.", "Xác định chiến lược kinh doanh, chi tiết các hoạt động và kế hoạch thực hiện các hoạt động kinh doanh."], ans: 1 },
+            { id: "p1_43", num: 43, topic: 2, q: "Dự định mở cửa hàng bán đồ ăn sáng gần trường học, H xác định khách hàng mục tiêu là học sinh, sinh viên; lựa chọn mức giá, phương thức bán hàng và cách quảng bá sản phẩm phù hợp. Việc làm của H thể hiện nội dung nào trong lập kế hoạch kinh doanh?", opts: ["Xác định trách nhiệm pháp lí của chủ thể kinh doanh.", "Xây dựng phương án nhân sự và phân công lao động.", "Đánh giá kết quả kinh doanh và điều chỉnh hoạt động.", "Xác định chiến lược kinh doanh và thị trường mục tiêu."], ans: 3 },
+            { id: "p1_44", num: 44, topic: 2, q: "M có 20 triệu đồng và dự định kinh doanh phụ kiện điện thoại trực tuyến. Sau khi tính toán chi phí nhập hàng, đóng gói, quảng cáo và vận chuyển, M nhận thấy số vốn hiện có chưa đủ để triển khai kế hoạch. M nên lựa chọn phương án nào?", opts: ["Vay vốn để có tiền nhập hàng mà không cần dự báo doanh thu.", "Điều chỉnh quy mô kinh doanh và cân đối lại các khoản chi phí phù hợp với nguồn vốn.", "Tăng giá bán sản phẩm để bù đắp toàn bộ chi phí phát sinh.", "Tiếp tục triển khai kế hoạch vì kinh doanh trực tuyến không cần nhiều vốn."], ans: 1 },
+            { id: "p1_45", num: 45, topic: 2, q: "P xây dựng kế hoạch kinh doanh trà sữa với số vốn 50 triệu đồng. Khi trình bày kế hoạch, P giới thiệu sản phẩm, khách hàng mục tiêu, địa điểm kinh doanh, nguồn vốn, dự kiến doanh thu, chi phí và biện pháp xử lí rủi ro. Đây là biểu hiện của việc nào sau đây?", opts: ["Mô tả tương đối đầy đủ kế hoạch kinh doanh của bản thân dựa trên các nội dung đã xác định.", "Thực hiện hoạt động kinh doanh mà không cần đánh giá tính khả thi của kế hoạch.", "Xác định mục tiêu kinh doanh nhưng chưa xây dựng phương án triển khai cụ thể.", "Đánh giá kết quả kinh doanh sau khi đã hoàn thành hoạt động sản xuất."], ans: 0 },
+
+            // --- CHỦ ĐỀ 3: TRÁCH NHIỆM XÃ HỘI CỦA DOANH NGHIỆP (Câu 46 - 73) ---
+            { id: "p1_46", num: 46, topic: 3, q: "Nội dung nào dưới đây thể hiện trách nhiệm kinh tế của doanh nghiệp?", opts: ["Sản xuất hàng hóa với giá cả hợp lý.", "Khuyến mại hàng kém chất lượng.", "Sản xuất hàng giả để thu lợi bất chính.", "Giới thiệu sai chất lượng sản phẩm."], ans: 0 },
+            { id: "p1_47", num: 47, topic: 3, q: "Nội dung nào dưới đây không thể hiện ý nghĩa của việc thực hiện trách nhiệm xã hội của doanh nghiệp?", opts: ["Bảo vệ môi trường sống.", "Tránh rủi ro và khủng hoảng.", "Gây thiệt hại cho người tiêu dùng.", "Tăng năng suất lao động."], ans: 2 },
+            { id: "p1_48", num: 48, topic: 3, q: "Doanh nghiệp hoạt động hiệu quả, có lợi nhuận, tạo ra việc làm có mức lương tương xứng là thể hiện hình thức trách nhiệm xã hội nào của doanh nghiệp?", opts: ["Nhân văn.", "Đạo đức.", "Pháp lý.", "Kinh tế."], ans: 3 },
+            { id: "p1_49", num: 49, topic: 3, q: "Công ty K thực hiện đầy đủ nghĩa vụ đóng thuế hằng tháng. Vào đầu tháng Chín hằng năm, công ty tự nguyện trao học bổng cho học sinh có hoàn cảnh khó khăn. Ngoài ra, công ty còn chủ động công bố trung thực những hạn chế của sản phẩm ngay cả khi pháp luật không bắt buộc. Theo thứ tự, các hoạt động trên thể hiện những hình thức thực hiện trách nhiệm xã hội nào của doanh nghiệp?", opts: ["Kinh tế – đạo đức – pháp lí.", "Pháp lý – đạo đức – nhân văn.", "Pháp lý – nhân văn – đạo đức.", "Kinh tế – nhân văn – đạo đức."], ans: 2, exp: "Đóng thuế (Pháp lý) -> Trao học bổng từ thiện (Nhân văn) -> Công bố trung thực hạn chế ngoài luật định (Đạo đức)." },
+            { id: "p1_50", num: 50, topic: 3, q: "Một doanh nghiệp lựa chọn giữa hai nhà cung cấp. Nhà cung cấp thứ nhất có giá thấp hơn 12% nhưng đã được xác minh đang vi phạm nghiêm trọng quy định lao động. Nhà cung cấp thứ hai có giá cao hơn nhưng đáp ứng yêu cầu chất lượng, lao động và môi trường. Khi các điều kiện khác phù hợp, lựa chọn nào thể hiện trách nhiệm xã hội tốt hơn?", opts: ["Chọn nhà cung cấp thứ nhất để tiết kiệm chi phí, nâng cao lợi nhuận và tăng khả năng cạnh tranh.", "Chọn nhà cung cấp thứ hai để bảo đảm trách nhiệm pháp lí, kinh tế và đạo đức.", "Chọn nhà cung cấp thứ nhất nhưng yêu cầu cam kết khắc phục vi phạm sau khi ký hợp đồng.", "Chọn nhà cung cấp thứ hai nhưng yêu cầu họ cắt giảm chi phí bằng cách bỏ qua các tiêu chuẩn môi trường."], ans: 1 },
+            { id: "p1_51", num: 51, topic: 3, q: "Trách nhiệm xã hội của doanh nghiệp về mặt đạo đức không thể hiện ở việc mọi doanh nghiệp khi tiến hành kinh doanh đều phải", opts: ["giữ chữ tín với đối tác và khách hàng.", "đối xử công bằng với các nhân viên.", "chăm lo đời sống người lao động.", "khai thác và tàn phá tài nguyên."], ans: 3 },
+            { id: "p1_52", num: 52, topic: 3, q: "Doanh nghiệp sản xuất hàng giả, vi phạm các quy định của pháp luật về sản xuất và kinh doanh, là trực tiếp không thực hiện hình thức trách nhiệm xã hội nào sau đây?", opts: ["Pháp lý.", "Kinh tế.", "Đạo đức.", "Nhân văn."], ans: 0 },
+            { id: "p1_53", num: 53, topic: 3, q: "Toàn bộ trách nhiệm bắt buộc và tự nguyện mà một doanh nghiệp thực hiện đối với xã hội bằng những chính sách và việc làm cụ thể nhằm mang lại ảnh hưởng tích cực đến xã hội được gọi là", opts: ["trách nhiệm xã hội của doanh nghiệp.", "nghĩa vụ nộp thuế của doanh nghiệp.", "văn hóa tiêu dùng của doanh nghiệp.", "chiến lược độc quyền của doanh nghiệp."], ans: 0 },
+            { id: "p1_54", num: 54, topic: 3, q: "Việc doanh nghiệp tuân thủ đầy đủ các quy định của pháp luật về thuế, môi trường, lao động và an toàn vệ sinh thực phẩm là biểu hiện của hình thức trách nhiệm xã hội nào?", opts: ["Trách nhiệm nhân văn.", "Trách nhiệm pháp lí.", "Trách nhiệm từ thiện.", "Trách nhiệm đạo đức tự nguyện."], ans: 1 },
+            { id: "p1_55", num: 55, topic: 3, q: "Việc doanh nghiệp thực hiện tốt trách nhiệm xã hội sẽ mang lại lợi ích trực tiếp nào sau đây cho chính doanh nghiệp đó?", opts: ["Được miễn toàn bộ các loại thuế thu nhập doanh nghiệp trong suốt quá trình hoạt động.", "Nâng cao uy tín, thương hiệu, tạo niềm tin với khách hàng và tăng năng lực cạnh tranh.", "Loại bỏ hoàn toàn mọi rủi ro biến động giá cả nguyên vật liệu trên thị trường.", "Được quyền tự ý điều chỉnh các quy định của Bộ luật Lao động theo ý muốn."], ans: 1 },
+            { id: "p1_56", num: 56, topic: 3, q: "Doanh nghiệp Y thường xuyên trích một phần lợi nhuận để xây dựng nhà tình nghĩa, trao học bổng cho học sinh nghèo hiếu học. Việc làm này thể hiện ý nghĩa xã hội nào của trách nhiệm doanh nghiệp?", opts: ["Góp phần giải quyết các vấn đề xã hội, lan tỏa giá trị nhân văn và thúc đẩy phát triển bền vững.", "Giúp doanh nghiệp trốn tránh nghĩa vụ đóng bảo hiểm xã hội cho người lao động.", "Làm giảm chất lượng sản phẩm để tiết kiệm chi phí dành cho hoạt động từ thiện.", "Tạo ra sự cạnh tranh không lành mạnh đối với các doanh nghiệp quy mô nhỏ."], ans: 0 },
+            { id: "p1_57", num: 57, topic: 3, q: "Tại sao trách nhiệm pháp lí được coi là nền tảng bắt buộc trong việc thực hiện trách nhiệm xã hội của mọi doanh nghiệp?", opts: ["Vì doanh nghiệp chỉ cần làm từ thiện là có thể bỏ qua các quy định của pháp luật.", "Vì mọi doanh nghiệp khi tiến hành kinh doanh đều phải tuân thủ quy định của pháp luật.", "Vì trách nhiệm pháp lí mang lại lợi nhuận cao hơn trách nhiệm kinh tế.", "Vì pháp luật quy định doanh nghiệp phải dành 50% lợi nhuận cho hoạt động cộng đồng."], ans: 1 },
+            { id: "p1_58", num: 58, topic: 3, q: "Một doanh nghiệp sản xuất thực phẩm chủ động không sử dụng một loại phụ gia được phép sử dụng nhưng có nguy cơ ảnh hưởng lâu dài đến sức khỏe, nhằm bảo vệ sức khỏe lâu dài cho người tiêu dùng. Hành động này thể hiện sự gắn kết giữa trách nhiệm kinh tế với trách nhiệm nào?", opts: ["Trách nhiệm đạo đức.", "Trách nhiệm hình sự.", "Trách nhiệm hành chính.", "Trách nhiệm bồi thường thiệt hại."], ans: 0 },
+            { id: "p1_59", num: 59, topic: 3, q: "Hoạt động nào sau đây của doanh nghiệp thể hiện trách nhiệm nhân văn?", opts: ["Trả lương đúng hạn và đóng bảo hiểm y tế đầy đủ cho công nhân.", "Sản xuất hàng hóa đúng tiêu chuẩn chất lượng đã công bố.", "Tài trợ xây dựng thư viện sách miễn phí cho học sinh vùng cao.", "Kê khai trung thực doanh thu và nộp thuế đúng thời hạn."], ans: 2 },
+            { id: "p1_60", num: 60, topic: 3, q: "Công ty dệt may P luôn chú trọng cải tiến dây chuyền sản xuất để nâng cao năng suất, tạo ra sản phẩm chất lượng với giá cạnh tranh và mang lại lợi nhuận ổn định cho cổ đông. Công ty P đã thực hiện tốt trách nhiệm nào?", opts: ["Trách nhiệm nhân văn.", "Trách nhiệm pháp lí.", "Trách nhiệm kinh tế.", "Trách nhiệm môi trường."], ans: 2 },
+            { id: "p1_61", num: 61, topic: 3, q: "Nhận định nào sau đây phản ánh đúng mối quan hệ giữa các hình thức trách nhiệm xã hội của doanh nghiệp?", opts: ["Trách nhiệm nhân văn là yêu cầu bắt buộc về mặt pháp luật đối với mọi doanh nghiệp.", "Trách nhiệm kinh tế và pháp lí là nền tảng; trách nhiệm đạo đức thể hiện việc tuân thủ các chuẩn mực đạo đức; trách nhiệm nhân văn thể hiện sự tự nguyện đóng góp cho cộng đồng.", "Doanh nghiệp chỉ cần làm từ thiện thì được miễn trừ nghĩa vụ nộp thuế và bảo vệ môi trường.", "Thực hiện trách nhiệm đạo đức luôn làm triệt tiêu lợi nhuận và phá sản doanh nghiệp."], ans: 1 },
+            { id: "p1_62", num: 62, topic: 3, q: "Trong tình huống giả định pháp luật không bắt buộc các quán cà phê ngừng sử dụng ly nhựa dùng một lần, chuỗi cửa hàng V chủ động chuyển sang sử dụng vật dụng có thể tái sử dụng nhằm giảm rác thải nhựa. Hành động của chuỗi V thể hiện rõ nhất trách nhiệm nào?", opts: ["Trách nhiệm pháp lí.", "Trách nhiệm kinh tế.", "Trách nhiệm đạo đức.", "Trách nhiệm nhân văn."], ans: 2, exp: "Hành động tự nguyện bảo vệ môi trường vượt trên yêu cầu pháp luật thuộc trách nhiệm đạo đức." },
+            { id: "p1_63", num: 63, topic: 3, q: "Công ty Hóa chất Z đầu tư hệ thống xử lí nước thải đạt quy chuẩn kĩ thuật bắt buộc theo quy định pháp luật trước khi xả ra sông dù chi phí vận hành tăng cao, đồng thời trích 1,5 tỉ đồng lợi nhuận để xây dựng nhà tình nghĩa cho các gia đình chính sách. Việc làm của Công ty Z thể hiện sự kết hợp giữa các trách nhiệm xã hội nào?", opts: ["Trách nhiệm kinh tế và trách nhiệm đạo đức.", "Trách nhiệm nhân văn và trách nhiệm kinh tế.", "Trách nhiệm pháp lí và trách nhiệm kinh tế.", "Trách nhiệm pháp lí và trách nhiệm nhân văn."], ans: 3 },
+            { id: "p1_64", num: 64, topic: 3, q: "Trách nhiệm đạo đức của doanh nghiệp là gì?", opts: ["Thực hiện đầy đủ nghĩa vụ kê khai và nộp thuế theo quy định.", "Bảo đảm lợi nhuận cao nhất cho cổ đông.", "Tuân thủ các chuẩn mực đạo đức trong kinh doanh, đối xử công bằng với người lao động, khách hàng và không gây tổn hại đến cộng đồng, môi trường.", "Bảo đảm giá thành sản phẩm thấp nhất."], ans: 2 },
+            { id: "p1_65", num: 65, topic: 3, passage: "p1_65_67", q: "Việc doanh nghiệp G luôn tuân thủ mọi quy định về an toàn trong sản xuất là thực hiện trách nhiệm nào sau đây?", opts: ["Kinh tế.", "Pháp lí.", "Đạo đức.", "Nhân văn."], ans: 1 },
+            { id: "p1_66", num: 66, topic: 3, passage: "p1_65_67", q: "Việc doanh nghiệp luôn quan tâm tạo việc làm, trả lương, thưởng xứng đáng cho người lao động là đã thực hiện tốt trách nhiệm xã hội trong kinh doanh ở nội dung nào sau đây?", opts: ["Làm tăng năng suất lao động xã hội.", "Xoá đói giảm nghèo cho người lao động.", "Bảo đảm quyền lợi người lao động.", "Tạo uy tín của doanh nghiệp với xã hội."], ans: 2 },
+            { id: "p1_67", num: 67, topic: 3, passage: "p1_65_67", q: "Trong quá trình sản xuất doanh nghiệp G đã cử một số kỹ sư của mình đến các vùng trồng lúa và cây ăn quả để tư vấn, hướng dẫn người nông dân quy trình sử dụng phân bón an toàn và đạt hiệu quả cao là đã thực hiện tốt trách nhiệm xã hội trong kinh doanh ở nội dung nào sau đây?", opts: ["Bảo vệ quyền lợi người tiêu dùng.", "Mở rộng thị trường.", "Bảo đảm quyền lợi người lao động.", "Tìm kiếm khách hàng."], ans: 0 },
+            { id: "p1_68", num: 68, topic: 3, q: "Trách nhiệm pháp lí của doanh nghiệp có thể giúp gì cho người tiêu dùng?", opts: ["Bảo đảm sản phẩm an toàn và chất lượng, bảo vệ quyền lợi người tiêu dùng.", "Tạo ra sản phẩm giá rẻ nhưng không quan tâm đến chất lượng.", "Tăng trưởng lợi nhuận mà không quan tâm đến quyền lợi người tiêu dùng.", "Sản xuất sản phẩm độc hại mà không tuân thủ quy định pháp luật."], ans: 0 },
+            { id: "p1_69", num: 69, topic: 3, q: "Trách nhiệm xã hội có ảnh hưởng gì đến mối quan hệ giữa doanh nghiệp và người lao động?", opts: ["Tăng lợi nhuận nhưng không quan tâm đến quyền lợi người lao động.", "Cắt giảm chi phí sản xuất mà không quan tâm đến quyền lợi người lao động.", "Tạo môi trường làm việc an toàn, bảo vệ quyền lợi người lao động và giúp phát triển nghề nghiệp.", "Không ảnh hưởng đến người lao động."], ans: 2 },
+            { id: "p1_70", num: 70, topic: 3, q: "Hoạt động nào dưới đây thể hiện rõ trách nhiệm đạo đức của doanh nghiệp?", opts: ["Tuân thủ nghiêm quy định về bảo vệ môi trường, nộp thuế đầy đủ và bảo đảm an toàn lao động.", "Tài trợ học bổng toàn phần cho học sinh nghèo vượt khó tại các tỉnh miền núi biên giới hoặc tại địa phương.", "Ban lãnh đạo doanh nghiệp chủ động đối xử công bằng, tôn trọng người lao động và thực hiện các chuẩn mực đạo đức vượt trên yêu cầu bắt buộc của pháp luật.", "Tổ chức các giải chạy bộ cộng đồng nhằm nâng cao nhận thức về lối sống lành mạnh."], ans: 2 },
+            { id: "p1_71", num: 71, topic: 3, q: "Nội dung nào dưới đây không phải là hình thức thực hiện trách nhiệm xã hội của doanh nghiệp?", opts: ["Kinh tế", "Chính trị", "Nhân văn", "Pháp lí"], ans: 1, exp: "4 hình thức trách nhiệm xã hội của doanh nghiệp gồm: Kinh tế, Pháp lí, Đạo đức và Nhân văn." },
+            { id: "p1_72", num: 72, topic: 3, q: "Một doanh nghiệp chủ động công khai báo cáo tài chính, thực hiện nghĩa vụ thuế đầy đủ và không tham gia các hành vi gian lận thương mại. Việc làm này có ý nghĩa như thế nào?", opts: ["Góp phần xây dựng môi trường kinh doanh minh bạch, lành mạnh và nâng cao uy tín doanh nghiệp.", "Giúp doanh nghiệp được Nhà nước miễn trừ tất cả trách nhiệm khi xảy ra tranh chấp kinh tế.", "Tạo điều kiện để doanh nghiệp tự quyết định các nghĩa vụ tài chính với Nhà nước.", "Giúp doanh nghiệp không cần thực hiện trách nhiệm đối với người tiêu dùng."], ans: 0 },
+            { id: "p1_73", num: 73, topic: 3, q: "Hai doanh nghiệp cùng kinh doanh một mặt hàng, trong đó doanh nghiệp A chỉ quan tâm đến lợi nhuận, còn doanh nghiệp B vừa chú trọng hiệu quả kinh doanh vừa quan tâm đến quyền lợi người lao động và bảo vệ môi trường. Ý nghĩa nổi bật của việc thực hiện trách nhiệm xã hội ở doanh nghiệp B là gì?", opts: ["Tạo sự hài hòa giữa mục tiêu lợi nhuận với lợi ích của các bên liên quan, góp phần phát triển bền vững.", "Giúp doanh nghiệp B không phải chịu những biến động, thay đổi bất ngờ của thị trường.", "Bảo đảm doanh nghiệp B có mức lợi nhuận cao hơn và được Nhà nước ưu tiên hơn doanh nghiệp A trong mọi trường hợp.", "Giúp doanh nghiệp B chuyển trách nhiệm bảo vệ môi trường cho cộng đồng."], ans: 0 },
+
+            // --- CHỦ ĐỀ 4: QUẢN LÍ THU, CHI TRONG GIA ĐÌNH (Câu 74 - 101) ---
+            { id: "p1_74", num: 74, topic: 4, q: "Nội dung nào dưới đây không thể hiện sự cần thiết phải quản lí thu, chi trong gia đình?", opts: ["Điều chỉnh hành vi tiêu dùng.", "Thiết lập mục tiêu tài chính.", "Chi tiêu tự do mất kiểm soát.", "Kiểm soát các nguồn thu nhập."], ans: 2 },
+            { id: "p1_75", num: 75, topic: 4, q: "Nội dung nào dưới đây không phải là căn cứ để xây dựng kế hoạch quản lí thu, chi trong gia đình?", opts: ["Các khoản chi tiêu trong gia đình.", "Các mối quan hệ trong gia đình.", "Mục tiêu tài chính trong gia đình.", "Các nguồn thu nhập trong gia đình."], ans: 1 },
+            { id: "p1_76", num: 76, topic: 4, q: "Những khoản chi tiêu nào dưới đây trong gia đình là khoản chi tiêu không thiết yếu?", opts: ["Chi phí điện nước.", "Chi phí học tập.", "Chi phí xem phim.", "Chi phí ăn, mặc."], ans: 2 },
+            { id: "p1_77", num: 77, topic: 4, q: "Khi lập kế hoạch quản lí thu, chi trong gia đình, việc thống nhất các khoản chi thiết yếu và không thiết yếu cần đảm bảo nguyên tắc nào dưới đây?", opts: ["Ưu tiên cho khoản không thiết yếu.", "Dành toàn bộ cho khoản không thiết yếu.", "Dành toàn bộ cho khoản thiết yếu", "Ưu tiên cho khoản chi tiêu thiết yếu."], ans: 3 },
+            { id: "p1_78", num: 78, topic: 4, q: "Để biết được tình hình tài chính hiện tại từ đó có cơ sở để xây dựng kế hoạch tài chính, mỗi gia đình cần xác định được", opts: ["các nguồn thu nhập trong gia đình.", "các vấn đề sẽ phát sinh sau hôn nhân.", "các biện pháp thúc đẩy bình đẳng giới.", "các mối quan hệ trong và ngoài gia đình."], ans: 0 },
+            { id: "p1_79", num: 79, topic: 4, q: "Gia đình bạn B (có 4 thành viên) đặt ra mục tiêu sau 3 tháng mua một chiếc xe đạp điện chuẩn bị cho em gái vào học trung học phổ thông, sau 3 năm tích luỹ được một khoản tiền cho anh trai vào học đại học, sau 10 năm sẽ mua được một căn chung cư. Mục tiêu tài chính nào dưới đây không được gia đình bạn B xác định?", opts: ["Trung hạn.", "Dài hạn.", "Không thời hạn.", "Ngắn hạn."], ans: 2, exp: "3 tháng (Ngắn hạn), 3 năm (Trung hạn), 10 năm (Dài hạn). Không có mục tiêu Không thời hạn." },
+            { id: "p1_80", num: 80, topic: 4, q: "Sau khi kết hôn, vợ chồng anh D bàn bạc thống nhất mục tiêu sau 1 năm sẽ mua sắm được những đồ dùng thiết yếu trong gia đình và tiết kiệm được khoảng 100 triệu đồng. Vợ chồng anh D đã thực hiện bước nào dưới đây của quá trình lập kế hoạch thu, chi trong gia đình?", opts: ["Xác định nguồn thu thiết yếu.", "Xác định mục tiêu tài chính.", "Xác định khoản chi thiết yếu.", "Xác định các nguồn thu nhập."], ans: 1 },
+            { id: "p1_81", num: 81, topic: 4, q: "Hoạt động sử dụng các khoản thu và chi nhằm đáp ứng nhu cầu vật chất, tinh thần của các thành viên sao cho phù hợp với các nguồn thu nhập của gia đình được gọi là", opts: ["quản lí thu, chi trong gia đình.", "kế hoạch đầu tư tài chính quốc gia.", "chiến lược kinh doanh hộ gia đình.", "phân phối lợi nhuận doanh nghiệp."], ans: 0 },
+            { id: "p1_82", num: 82, topic: 4, q: "Nội dung nào sau đây thuộc về nguồn thu trong gia đình?", opts: ["Tiền đóng học phí cho con cái.", "Tiền lương, tiền thưởng từ công việc của các thành viên.", "Tiền thanh toán hóa đơn điện, nước hằng tháng.", "Tiền mua sắm lương thực, thực phẩm thiết yếu."], ans: 1 },
+            { id: "p1_83", num: 83, topic: 4, q: "Khoản chi nào dưới đây được xếp vào nhóm chi thiết yếu trong gia đình?", opts: ["Chi mua sắm trang sức cao cấp theo trào lưu.", "Chi đi du lịch nghỉ dưỡng nước ngoài định kì.", "Chi cho ăn uống, nhà ở, điện nước, y tế và giáo dục cơ bản.", "Chi tổ chức tiệc tùng xa hoa vượt quá thu nhập."], ans: 2 },
+            { id: "p1_84", num: 84, topic: 4, passage: "p1_84_86", q: "Theo kế hoạch tài chính trên, hạn mức chi tiêu thiết yếu tối đa 1 tháng và mục tiêu quỹ dự phòng khẩn cấp của gia đình anh H lần lượt là bao nhiêu?", opts: ["15 triệu đồng và 75 triệu đồng.", "15 triệu đồng và 90 triệu đồng.", "9 triệu đồng và 45 triệu đồng.", "6 triệu đồng và 30 triệu đồng."], ans: 0, exp: "Chi thiết yếu = 50% × 30tr = 15 triệu/tháng. Quỹ dự phòng mục tiêu = 5 × 15tr = 75 triệu đồng." },
+            { id: "p1_85", num: 85, topic: 4, passage: "p1_84_86", q: "Với mức tiết kiệm đều đặn 20% thu nhập mỗi tháng như kế hoạch ban đầu, gia đình anh H cần tối thiểu bao nhiêu tháng để tích lũy đủ quỹ dự phòng khẩn cấp mục tiêu?", opts: ["10 tháng.", "12 tháng.", "13 tháng.", "15 tháng."], ans: 2, exp: "Tiết kiệm mỗi tháng = 20% × 30tr = 6 triệu/tháng. Số tháng cần = 75tr / 6tr = 12,5 tháng => tối thiểu 13 tháng." },
+            { id: "p1_86", num: 86, topic: 4, passage: "p1_84_86", q: "Sau khi thực hiện kế hoạch được 5 tháng, gia đình anh H phát sinh việc sửa chữa nhà cửa đột xuất nên phải rút 12 triệu đồng từ quỹ dự phòng đang có. Ngay sau tháng đó, thu nhập của hai vợ chồng tăng thêm 5 triệu đồng/tháng (lên 35 triệu đồng/tháng). Nếu gia đình giữ nguyên số tiền chi tiêu thiết yếu (15 triệu) và chi tiêu linh hoạt (9 triệu) như cũ, dồn toàn bộ phần thu nhập còn lại để bù đắp và hoàn thành mục tiêu quỹ dự phòng 75 triệu đồng, thì gia đình cần thêm ít nhất bao nhiêu tháng nhận lương nữa?", opts: ["5 tháng.", "6 tháng.", "7 tháng.", "8 tháng."], ans: 1, exp: "Sau 5 tháng tiết kiệm được: 5 × 6tr = 30tr. Rút 12tr còn: 18tr. Số tiền còn thiếu để đạt 75tr là: 75 - 18 = 57tr. Từ tháng thứ 6, tiết kiệm mỗi tháng = 35 - 15 - 9 = 11tr/tháng. Số tháng cần thêm = 57 / 11 = 5,18 tháng => ít nhất 6 tháng." },
+            { id: "p1_87", num: 87, topic: 4, q: "Theo quy tắc quản lí tài chính 50/30/20, tỉ lệ 20% thu nhập hằng tháng nên được ưu tiên phân bổ cho mục đích nào?", opts: ["Nhu cầu thiết yếu (ăn uống, nhà ở, điện nước).", "Nhu cầu mong muốn (du lịch, giải trí, mua sắm cá nhân).", "Tiết kiệm, tích lũy quỹ dự phòng và đầu tư.", "Thanh toán các khoản chi phí sinh hoạt định kì."], ans: 2 },
+            { id: "p1_88", num: 88, topic: 4, q: "Gia đình anh T đang xây dựng quỹ dự phòng khẩn cấp để ứng phó với rủi ro mất việc hoặc ốm đau. Nguyên tắc quan trọng nhất của kênh lưu giữ quỹ này là gì?", opts: ["Tính thanh khoản cao, an toàn vốn và tách biệt với chi tiêu hằng ngày.", "Rủi ro cao nhưng cam kết sinh lời đột biến trong thời gian ngắn.", "Khóa vốn dài hạn từ 5 đến 10 năm và không được rút trước hạn.", "Trộn lẫn vào tài khoản thanh toán mua sắm trực tuyến hằng ngày."], ans: 0 },
+            { id: "p1_89", num: 89, topic: 4, q: "Gia đình chị L thường xuyên rơi vào cảnh thâm hụt chi tiêu vào cuối tháng do mua sắm ngẫu hứng qua các phiên phát sóng trực tiếp (livestream). Biện pháp nào giúp chị L khắc phục hiệu quả tình trạng này?", opts: ["Đăng kí mở thêm nhiều thẻ tín dụng để thanh toán trả sau.", "Lập kế hoạch thu chi, ghi chép hằng ngày và thiết lập hạn mức cho nhóm chi mong muốn.", "Cắt giảm toàn bộ chi phí dinh dưỡng và y tế của các thành viên.", "Vay mượn bạn bè vào cuối mỗi tháng để duy trì mức chi tiêu cũ."], ans: 1 },
+            { id: "p1_90", num: 90, topic: 4, passage: "p1_90_92", q: "Theo kế hoạch tài chính trên, hạn mức chi tiêu tối đa hằng tháng cho nhóm nhu cầu thiết yếu của gia đình anh Đ là bao nhiêu?", opts: ["10.500.000 đồng.", "17.500.000 đồng.", "7.000.000 đồng.", "14.000.000 đồng."], ans: 1, exp: "50% × 35.000.000 = 17.500.000 đồng." },
+            { id: "p1_91", num: 91, topic: 4, passage: "p1_90_92", q: "Theo kế hoạch tài chính trên, nếu gia đình anh Đ thực hiện đúng kế hoạch quản lí tài chính thì sau 3 tháng, tổng số tiền trong tài khoản tiết kiệm (bao gồm số tiền đã có ban đầu) là bao nhiêu? Giả sử toàn bộ khoản tiền dành cho dự phòng, tiết kiệm và đầu tư đều được tích lũy vào tài khoản này. Giả sử không tính lãi và không phát sinh khoản rút tiền trong 3 tháng.", opts: ["38.500.000 đồng.", "49.000.000 đồng.", "59.500.000 đồng.", "63.000.000 đồng."], ans: 2, exp: "Tiết kiệm mỗi tháng = 30% × 35tr = 10,5 triệu/tháng. Sau 3 tháng tích lũy thêm: 3 × 10,5tr = 31,5tr. Tổng cộng = 28tr + 31,5tr = 59.500.000 đồng." },
+            { id: "p1_92", num: 92, topic: 4, passage: "p1_90_92", q: "Trong quá trình thực hiện kế hoạch tài chính, gia đình anh Đ phát sinh một khoản chi phí khám chữa bệnh ngoài dự kiến. Để bảo đảm thực hiện mục tiêu tài chính đã đề ra, cách xử lí nào sau đây là phù hợp nhất?", opts: ["Sử dụng khoản tiền dự phòng phù hợp với mức chi phí phát sinh và điều chỉnh kế hoạch thu, chi khi cần thiết.", "Sử dụng toàn bộ khoản tiền tiết kiệm để giải quyết chi phí phát sinh mà không cần xem xét các mục tiêu tài chính khác.", "Vay tiền bên ngoài để thanh toán chi phí, đồng thời tiếp tục giữ nguyên khoản dự phòng.", "Cắt giảm toàn bộ các khoản chi thiết yếu để bù đắp khoản chi phí phát sinh."], ans: 0 },
+            { id: "p1_93", num: 93, topic: 4, q: "Mục tiêu tài chính ngắn hạn của gia đình có thể là gì?", opts: ["Tiết kiệm mua nhà trong 10 năm tới.", "Tiết kiệm mua ô tô trong 3 năm tới.", "Tiết kiệm tiền mua sắm đồ dùng trong gia đình trong 3 tháng tới.", "Tích lũy cho quỹ hưu trí trong 20 năm tới."], ans: 2 },
+            { id: "p1_94", num: 94, topic: 4, q: "Khoản nào sau đây là một nguồn thu nhập thụ động?", opts: ["Tiền lương từ công việc chính.", "Tiền thưởng từ công ty.", "Tiền làm thêm ngoài giờ.", "Tiền lãi từ gửi tiết kiệm."], ans: 3 },
+            { id: "p1_95", num: 95, topic: 4, q: "Làm thế nào để bảo đảm việc quản lí thu, chi trong gia đình có hiệu quả?", opts: ["Chỉ chi tiêu cho các mục tiêu thiết yếu.", "Không cần kiểm soát chi tiêu.", "Lập kế hoạch chi tiêu và theo dõi thường xuyên.", "Tiết kiệm hết tất cả thu nhập."], ans: 2 },
+            { id: "p1_96", num: 96, topic: 4, q: "Khi tham gia lập kế hoạch thu, chi, vai trò của mỗi thành viên trong gia đình là gì?", opts: ["Chỉ có người thu nhập chính tham gia.", "Mọi thành viên cùng tham gia và đóng góp ý kiến.", "Các thành viên không cần tham gia.", "Chỉ người tiết kiệm tham gia."], ans: 1 },
+            { id: "p1_97", num: 97, topic: 4, q: "Kế hoạch quản lí thu, chi cần được điều chỉnh khi nào?", opts: ["Khi thu nhập của gia đình thay đổi.", "Khi gia đình không có kế hoạch gì.", "Khi tất cả các khoản chi tiêu đã được cắt giảm.", "Khi không còn cần thiết phải theo dõi thu, chi."], ans: 0 },
+            { id: "p1_98", num: 98, topic: 4, q: "Nhân vật nào dưới đây đã chi tiêu, sử dụng tiền chưa hợp lí?", opts: ["Mỗi tháng, chị V tiết kiệm 1 triệu đồng để dự phòng rủi ro phát sinh.", "Bạn T chia số tiền mình có thành nhiều khoản với mục đích khác nhau.", "Anh K dùng 40% số tiền hiện có để chi tiêu cho các nhu cầu thiết yếu.", "Chị X dùng hết tiền lương và vay thêm tiền để mua túi xách hàng hiệu, dù chưa đủ tiền chi cho nhu cầu thiết yếu."], ans: 3 },
+            { id: "p1_99", num: 99, topic: 4, q: "Việc quản lí thu, chi trong gia đình nhằm:", opts: ["Nâng cao chất lượng cuộc sống xã hội.", "Kiểm soát được các nguồn thu, chi trong gia đình.", "Nâng cao ý thức, kiến thức của xã hội.", "Giúp các thành viên tự do chi tiêu mà không cần theo dõi."], ans: 1 },
+            { id: "p1_100", num: 100, topic: 4, passage: "p1_100_101", q: "Nhận định nào sau đây phù hợp khi đánh giá thói quen chi tiêu của gia đình anh H?", opts: ["Chưa hợp lí vì vẫn duy trì khoản chi không thiết yếu khi thu nhập giảm.", "Chưa hợp lí vì cần ưu tiên giảm các khoản chi thiết yếu.", "Phù hợp vì các mức chi đã được xác định trong kế hoạch từ trước.", "Phù hợp vì khoản vay có thể bù chênh lệch giữa thu nhập và chi tiêu."], ans: 0 },
+            { id: "p1_101", num: 101, topic: 4, passage: "p1_100_101", q: "Với mức thu nhập đã giảm, gia đình anh H nên điều chỉnh kế hoạch thu, chi theo phương án nào sau đây?", opts: ["Giảm khoản tiết kiệm để duy trì các mức chi như kế hoạch ban đầu.", "Giảm đồng đều các khoản chi để giữ tỉ lệ phân chia đã xác định.", "Giảm khoản chi không thiết yếu, ưu tiên bảo đảm khoản chi thiết yếu.", "Sử dụng khoản tích lũy để duy trì cơ cấu chi tiêu như trước."], ans: 2 }
+        ];
+
+        // PART II: 20 True/False Questions (ans: true = Đúng, false = Sai)
+        const PART2_DATA = [
+            // --- CHỦ ĐỀ 1: AN SINH XÃ HỘI (Câu 1 - 5) ---
+            {
+                id: "p2_1", num: 1, topic: 1,
+                stem: "Đảng và Nhà nước xác định vấn đề bảo đảm nhà ở ổn định cho người dân là một nhiệm vụ xã hội quan trọng. Chính vì vậy, để bảo đảm điều kiện sinh sống tối thiểu cho người dân, theo Luật Nhà ở năm 2014 (tư liệu lịch sử), Nhà nước quy định các chính sách hỗ trợ về nhà ở cho một số đối tượng: hộ gia đình nghèo và cận nghèo tại khu vực nông thôn; hộ gia đình tại khu vực thường xuyên bị ảnh hưởng nặng bởi thiên tai, biến đổi khí hậu; người thu nhập thấp, hộ nghèo, cận nghèo tại khu vực đô thị; người lao động đang làm việc tại các doanh nghiệp trong và ngoài khu công nghiệp; học sinh, sinh viên các học viện, trường đại học, cao đẳng, dạy nghề; học sinh trường dân tộc nội trú công lập được sử dụng nhà ở trong thời gian học tập. Nhà nước đã ban hành một số chính sách về đất đai, huy động vốn, vay vốn ưu đãi và loại hình phát triển nhà ở xã hội. Đồng thời, Nhà nước cũng đã ban hành các cơ chế, chính sách khuyến khích các tổ chức chính trị - xã hội, cộng đồng doanh nghiệp, các tổ chức xã hội và người dân tích cực tham gia xây dựng nhà ở xã hội, nhất là cho các đối tượng nghèo, khó khăn. Theo em:",
+                items: [
+                    { key: "a", text: "Vấn đề bảo đảm nhà ở ổn định cho người dân là nội dung cơ bản của chính sách trợ giúp xã hội.", ans: false, exp: "Sai. Bảo đảm nhà ở tối thiểu thuộc chính sách bảo đảm các dịch vụ xã hội cơ bản." },
+                    { key: "b", text: "Việt Nam cần có chính sách bảo hiểm về nhà ở để hỗ trợ người có thu nhập thấp vay vốn mua nhà ổn định cuộc sống.", ans: false, exp: "Sai. Hỗ trợ vay vốn ưu đãi mua nhà ở xã hội thuộc chính sách tín dụng ưu đãi / dịch vụ xã hội cơ bản, không phải 'bảo hiểm về nhà ở'." },
+                    { key: "c", text: "Thực hiện chính sách về nhà ở cho người dân góp phần thúc đẩy tiến bộ xã hội trong quá trình phát triển kinh tế.", ans: true },
+                    { key: "d", text: "Giải quyết vấn đề nhà ở xã hội là trách nhiệm của toàn xã hội.", ans: true }
+                ]
+            },
+            {
+                id: "p2_2", num: 2, topic: 1,
+                stem: "Đọc đoạn thông tin sau: \"Hệ thống an sinh xã hội ở nước ta hiện nay được cấu thành từ nhiều trụ cột chính sách đồng bộ nhằm bảo vệ người dân trước những biến cố trong cuộc sống. Trong đó, bảo hiểm xã hội và bảo hiểm y tế đóng vai trò trụ cột cốt lõi giúp bù đắp thu nhập và chi phí khám chữa bệnh; chính sách việc làm, giảm nghèo giúp người dân nâng cao năng lực tự bảo đảm cuộc sống; trợ giúp xã hội hỗ trợ kịp thời cho người cao tuổi cô đơn, trẻ em mồ côi, người khuyết tật nặng và người dân vùng thiên tai; đồng thời hệ thống dịch vụ xã hội cơ bản bảo đảm mức tối thiểu về giáo dục, y tế, nhà ở, nước sạch và thông tin cho người dân.\"",
+                items: [
+                    { key: "a", text: "An sinh xã hội là hệ thống các chính sách can thiệp của Nhà nước và các lực lượng xã hội thực hiện nhằm giảm mức độ nghèo đói, nâng cao năng lực tự bảo vệ của người dân và xã hội trước những rủi ro hay nguy cơ giảm hoặc mất thu nhập.", ans: true },
+                    { key: "b", text: "Bảo hiểm xã hội và bảo hiểm thất nghiệp là hai chính sách thuộc nhóm trợ giúp xã hội khẩn cấp dành riêng cho người bị ảnh hưởng bởi thiên tai, lũ lụt.", ans: false, exp: "Sai. BHXH và BHTN thuộc chính sách bảo hiểm xã hội, hoạt động trên nguyên tắc đóng - hưởng." },
+                    { key: "c", text: "Một trong những vai trò quan trọng của an sinh xã hội là góp phần bảo đảm công bằng xã hội, ổn định chính trị - xã hội và thúc đẩy phát triển kinh tế bền vững.", ans: true },
+                    { key: "d", text: "Bảo đảm dịch vụ xã hội cơ bản tối thiểu (như giáo dục, y tế, nhà ở, nước sạch) là một trong những chính sách thuộc hệ thống an sinh xã hội ở Việt Nam.", ans: true }
+                ]
+            },
+            {
+                id: "p2_3", num: 3, topic: 1,
+                stem: "Đọc đoạn thông tin sau: Tại tỉnh H, chính quyền địa phương triển khai đồng bộ các chính sách an sinh xã hội nhằm nâng cao đời sống nhân dân. Đối với người lao động làm việc tại các khu công nghiệp, cơ quan chức năng tăng cường kiểm tra việc tham gia bảo hiểm xã hội, bảo hiểm y tế và bảo hiểm thất nghiệp. Đối với người khuyết tật nặng và người cao tuổi cô đơn không nơi nương tựa, tỉnh thực hiện chi trả trợ cấp xã hội hằng tháng tại cộng đồng. Đối với các hộ nghèo ở vùng sâu, vùng xa, Nhà nước hỗ trợ vay vốn ưu đãi để phát triển sản xuất, đồng thời đầu tư xây dựng trường học, trạm y tế và hệ thống nước sạch đạt chuẩn.",
+                items: [
+                    { key: "a", text: "Việc chi trả trợ cấp hằng tháng cho người khuyết tật nặng và người cao tuổi cô đơn không nơi nương tựa thuộc chính sách trợ giúp xã hội.", ans: true },
+                    { key: "b", text: "Hỗ trợ hộ nghèo vay vốn ưu đãi để phát triển sản xuất là biện pháp thuộc chính sách việc làm, thu nhập và giảm nghèo.", ans: true },
+                    { key: "c", text: "Đầu tư xây dựng trường học, trạm y tế và hệ thống nước sạch cho vùng sâu, vùng xa thuộc chính sách bảo hiểm xã hội.", ans: false, exp: "Sai. Đây là nội dung của chính sách bảo đảm các dịch vụ xã hội cơ bản." },
+                    { key: "d", text: "Hệ thống an sinh xã hội ở nước ta chỉ bao gồm ba nhóm chính sách: bảo hiểm; việc làm, thu nhập và giảm nghèo; trợ giúp xã hội.", ans: false, exp: "Sai. Hệ thống an sinh xã hội Việt Nam gồm 4 nhóm chính sách (thiếu chính sách bảo đảm các dịch vụ xã hội cơ bản)." }
+                ]
+            },
+            {
+                id: "p2_4", num: 4, topic: 1,
+                stem: "Quốc hội và Chính phủ Việt Nam đã thông qua, phê duyệt 03 Chương trình mục tiêu quốc gia: Chương trình mục tiêu quốc gia giảm nghèo bền vững giai đoạn 2021-2025, Chương trình mục tiêu quốc gia xây dựng nông thôn mới giai đoạn 2021-2025 và Chương trình mục tiêu quốc gia phát triển kinh tế - xã hội vùng đồng bào dân tộc thiểu số và miền núi giai đoạn 2021-2030. Nhằm cụ thể hóa 3 chương trình trên, Thủ tướng Chính phủ đã ban hành một số quyết định quan trọng.",
+                items: [
+                    { key: "a", text: "Chương trình mục tiêu quốc gia giảm nghèo bền vững đóng vai trò quan trọng trong việc bảo đảm an sinh xã hội cho những người có hoàn cảnh khó khăn.", ans: true },
+                    { key: "b", text: "Chương trình xây dựng nông thôn mới giai đoạn 2021-2025 không liên quan đến việc cải thiện đời sống của người dân.", ans: false },
+                    { key: "c", text: "Các chương trình mục tiêu quốc gia chỉ tập trung vào phát triển kinh tế mà không chú trọng đến các yếu tố xã hội.", ans: false },
+                    { key: "d", text: "Chương trình phát triển kinh tế - xã hội vùng đồng bào dân tộc thiểu số góp phần nâng cao chất lượng cuộc sống cho các đối tượng dễ bị tổn thương.", ans: true }
+                ]
+            },
+            {
+                id: "p2_5", num: 5, topic: 1,
+                stem: "Gia đình ông H có hoàn cảnh khó khăn do người lao động chính bị mất việc làm. Gia đình được địa phương hướng dẫn tiếp cận chính sách hỗ trợ việc làm, bảo hiểm y tế và trợ giúp xã hội. Nhờ đó, các thành viên có thêm điều kiện ổn định cuộc sống và từng bước vượt qua khó khăn.",
+                items: [
+                    { key: "a", text: "An sinh xã hội là hệ thống chính sách và chương trình do Nhà nước cùng các chủ thể xã hội thực hiện nhằm bảo đảm đời sống cho người dân.", ans: true },
+                    { key: "b", text: "An sinh xã hội chỉ có vai trò hỗ trợ những người thuộc diện hộ nghèo, không hướng đến các nhóm đối tượng khác.", ans: false },
+                    { key: "c", text: "Bảo hiểm xã hội, bảo hiểm y tế và trợ giúp xã hội là những chính sách thuộc hệ thống an sinh xã hội.", ans: true },
+                    { key: "d", text: "Chính sách an sinh xã hội chỉ tập trung hỗ trợ người dân khi gặp thiên tai, dịch bệnh, không bao gồm hỗ trợ việc làm.", ans: false }
+                ]
+            },
+
+            // --- CHỦ ĐỀ 2: LẬP KẾ HOẠCH KINH DOANH (Câu 6 - 10) ---
+            {
+                id: "p2_6", num: 6, topic: 2,
+                stem: "Sau khi tốt nghiệp đại học ngành công nghệ sinh học, với lợi thế là nhà gần các trường đại học, lại có diện tích đất lớn, chị D quyết định lập nghiệp bằng con đường kinh doanh sản phẩm cây cảnh mini với mong muốn sau hai năm sẽ thành lập một doanh nghiệp phân phối các sản phẩm này. Chị xác định đây là lĩnh vực kinh doanh không đòi hỏi vốn lớn, trong khi thị trường là các bạn sinh viên có nhu cầu khá cao về loại sản phẩm này, lại không đòi hỏi phải thuê nhiều lao động. Khi bắt tay vào thực hiện công việc kinh doanh, chị đã tìm các nguồn hàng ở nhiều nơi có truyền thống kinh doanh cây cảnh để nhập về bán. Ngoài việc thuê một cửa hàng gần trường đại học để bán và giới thiệu sản phẩm, chị D còn ứng dụng các nền tảng mạng xã hội để đăng và quảng bá sản phẩm. Do thời gian đầu chưa có nhiều kinh nghiệm, nên nhiều cây cảnh chị cung cấp bị sâu bệnh và chết, đối tượng khách hàng chưa thực sự nhiều, vốn bỏ ra tuy được bảo toàn nhưng lợi nhuận không cao. Từ thực tế kinh doanh, chị quyết định mở rộng sản xuất và lên kế hoạch đầu tư thêm nhiều cửa hàng mới cũng như phát triển kênh truyền thông nhằm mở rộng thị trường.",
+                items: [
+                    { key: "a", text: "Chị D đã biết dựa vào lợi thế nội tại của mình để xác định ý tưởng kinh doanh.", ans: true },
+                    { key: "b", text: "Việc đặt mục tiêu sau hai năm sẽ thành lập doanh nghiệp là không hợp lý.", ans: false },
+                    { key: "c", text: "Chị D chưa biết phân tích các điều kiện về thị trường và tài chính khi thực hiện ý tưởng kinh doanh.", ans: false, exp: "Sai. Chị đã phân tích vốn (không đòi hỏi vốn lớn), thị trường (sinh viên nhu cầu cao) và nhân sự." },
+                    { key: "d", text: "Việc lập kế hoạch kinh doanh đã giúp chị D phát huy tốt được các lợi thế của mình.", ans: true }
+                ]
+            },
+            {
+                id: "p2_7", num: 7, topic: 2,
+                stem: "Đọc đoạn thông tin sau: \"Trước khi khởi nghiệp mở xưởng sản xuất đồ gỗ nội thất thông minh, anh D đã dành 3 tháng để lập bản kế hoạch kinh doanh chi tiết. Anh tiến hành khảo sát nhu cầu của các hộ gia đình trẻ sống tại chung cư, đánh giá điểm mạnh – điểm yếu của các xưởng mộc truyền thống lân cận, dự toán chi phí máy móc, nguồn nguyên liệu gỗ đạt chuẩn, cơ cấu nhân sự thợ lành nghề và kịch bản xử lí khi giá nguyên liệu đầu vào tăng cao. Nhờ bản kế hoạch này, anh D đã thuyết phục thành công ngân hàng giải ngân gói vay ưu đãi và vận hành xưởng đi vào ổn định chỉ sau 4 tháng.\"",
+                items: [
+                    { key: "a", text: "Việc lập kế hoạch kinh doanh giúp chủ thể kinh doanh xác định rõ mục tiêu, chiến lược, thị trường, khách hàng và chủ động ứng phó với các rủi ro có thể phát sinh.", ans: true },
+                    { key: "b", text: "Trong quy trình lập kế hoạch kinh doanh, bước phân tích các điều kiện thực hiện ý tưởng kinh doanh (vốn, nhân sự, thị trường) được tiến hành trước khi xác định ý tưởng kinh doanh.", ans: false, exp: "Sai. Phải xác định ý tưởng kinh doanh trước rồi mới phân tích điều kiện thực hiện." },
+                    { key: "c", text: "Bản kế hoạch kinh doanh bài bản và khả thi là cơ sở quan trọng để nhà khởi nghiệp huy động vốn từ các nhà đầu tư hoặc tổ chức tín dụng.", ans: true },
+                    { key: "d", text: "Khi lập kế hoạch kinh doanh, chủ thể chỉ cần tập trung xây dựng mục tiêu lợi nhuận mà không cần đánh giá điểm mạnh, điểm yếu của đối thủ cạnh tranh.", ans: false }
+                ]
+            },
+            {
+                id: "p2_8", num: 8, topic: 2,
+                stem: "Đọc đoạn thông tin sau: Sau khi tốt nghiệp trung cấp nghề chế biến món ăn, bạn K dự định mở một quán ăn vặt phục vụ học sinh, sinh viên gần cổng trường đại học với số vốn tiết kiệm 60 triệu đồng. Ban đầu, K định dùng toàn bộ số tiền này để thuê mặt bằng rộng và mua sắm bàn ghế sang trọng ngay lập tức. Tuy nhiên, sau khi tham khảo ý kiến thầy giáo, K quyết định dành 1 tuần để khảo sát khẩu vị, mức chi tiêu trung bình của sinh viên và giá bán của các quán xung quanh. Trên cơ sở đó, K lập bản kế hoạch kinh doanh chi tiết, lựa chọn thuê mặt bằng nhỏ gọn gần khu trọ, tập trung vào chất lượng món ăn sạch, giá bình dân và trích lại 15 triệu đồng làm vốn dự phòng cho 2 tháng đầu hoạt động.",
+                items: [
+                    { key: "a", text: "Việc bạn K khảo sát khẩu vị, mức chi tiêu của sinh viên và giá bán của các quán xung quanh thể hiện bước phân tích thị trường và đối thủ cạnh tranh.", ans: true },
+                    { key: "b", text: "Quyết định trích lại 15 triệu đồng làm vốn dự phòng trong 2 tháng đầu của K cho thấy sự thiếu quyết đoán, làm giảm quy mô và lợi nhuận của quán ăn.", ans: false },
+                    { key: "c", text: "Bản kế hoạch kinh doanh chi tiết giúp K phân bổ nguồn vốn hợp lí, hạn chế rủi ro thua lỗ trong giai đoạn đầu khởi nghiệp.", ans: true },
+                    { key: "d", text: "Lập kế hoạch kinh doanh chỉ cần thiết đối với các doanh nghiệp có quy mô lớn, không có ý nghĩa đối với những mô hình kinh doanh nhỏ như quán ăn của bạn K.", ans: false }
+                ]
+            },
+            {
+                id: "p2_9", num: 9, topic: 2,
+                stem: "Trong bối cảnh thị trường hiện nay, sự phát triển của công nghệ đã mở ra nhiều cơ hội mới cho doanh nghiệp. Anh T đã xây dựng ý tưởng kinh doanh trên cơ sở tạo ra một nền tảng trực tuyến kết nối các nhà sản xuất địa phương với người tiêu dùng. Bằng cách này, anh T đã có nguồn khách hàng lớn là người tiêu dùng trong và ngoài nước có thể mua các sản phẩm chất lượng tốt. Đồng thời, doanh nghiệp có thể hỗ trợ các nhà sản xuất nhỏ và phát triển nền kinh tế địa phương. Hoạt động kinh doanh của anh T đã góp phần giải quyết được công ăn việc làm cho nhiều lao động ở địa phương, phát triển kinh tế cho bà con nơi anh sinh sống.",
+                items: [
+                    { key: "a", text: "Anh T đã tập trung vào việc xây dựng thương hiệu cho sản phẩm mà không chú trọng đến kênh phân phối.", ans: false },
+                    { key: "b", text: "Việc kết nối các nhà sản xuất địa phương với người tiêu dùng không ảnh hưởng đến sự phát triển kinh tế địa phương.", ans: false },
+                    { key: "c", text: "Anh T đã sử dụng công nghệ để mở rộng mạng lưới khách hàng và tăng cường hiệu quả kinh doanh.", ans: true },
+                    { key: "d", text: "Nền tảng trực tuyến mà anh T xây dựng chỉ phục vụ cho một nhóm khách hàng nhất định và không có tiềm năng phát triển.", ans: false }
+                ]
+            },
+            {
+                id: "p2_10", num: 10, topic: 2,
+                stem: "Nhận thấy nhu cầu sử dụng đồ uống lành mạnh của nhân viên văn phòng ngày càng tăng, chị M dự định mở cửa hàng nước ép trái cây. Trước khi triển khai, chị khảo sát khách hàng, phân tích đối thủ cạnh tranh, xác định số vốn cần thiết, dự kiến doanh thu và xây dựng phương án quảng bá sản phẩm. Sau đó, chị đánh giá những rủi ro có thể phát sinh để điều chỉnh kế hoạch phù hợp.",
+                items: [
+                    { key: "a", text: "Việc xác định nhu cầu thị trường đã đủ cơ sở để chị M quyết định đầu tư, không cần xem xét thêm khả năng huy động vốn và nguồn lực thực hiện.", ans: false },
+                    { key: "b", text: "Chị M cần xác định mục tiêu kinh doanh trước khi phân tích các điều kiện và xây dựng phương án triển khai nhằm bảo đảm sự thống nhất trong kế hoạch.", ans: true },
+                    { key: "c", text: "Việc dự kiến doanh thu và lợi nhuận có thể thay thế cho hoạt động phân tích rủi ro vì các chỉ tiêu tài chính đã phản ánh hiệu quả kinh doanh.", ans: false },
+                    { key: "d", text: "Chị M nên lựa chọn phương án kinh doanh có doanh thu dự kiến cao nhất, ngay cả khi phương án đó vượt quá khả năng tài chính hiện có.", ans: false }
+                ]
+            },
+
+            // --- CHỦ ĐỀ 3: TRÁCH NHIỆM XÃ HỘI CỦA DOANH NGHIỆP (Câu 11 - 15) ---
+            {
+                id: "p2_11", num: 11, topic: 3,
+                stem: "Ông S là giám đốc công ty cổ phần sản xuất hàng công nghiệp. Trong quá trình sản xuất, ông đã chỉ đạo công ty làm mọi cách để giảm chi phí sản xuất nhằm tăng lợi nhuận cho công ty, kể cả việc bỏ qua trách nhiệm của công ty về bảo vệ môi trường như phát thải khí vượt quá mức quy định và xả nước thải chưa qua xử lí vào nguồn nước, gây ảnh hưởng nghiêm trọng đến sức khoẻ và đời sống của người dân khu vực xung quanh. Đối với sản phẩm của công ty, khi sản phẩm có chỗ đứng trên thị trường, ông S chỉ đạo công ty thay đổi một số linh kiện có giá rẻ hơn để lắp ráp vào sản phẩm, làm giảm chi phí sản xuất, tăng lợi nhuận cho công ty. Đối với người lao động, công ty đã cố tình né tránh nghĩa vụ đóng bảo hiểm xã hội bắt buộc đối với một số lao động thuộc diện phải tham gia đồng thời tạo điều kiện để họ được tự do di chuyển sang công ty khác nếu cần.",
+                items: [
+                    { key: "a", text: "Giám đốc S chưa thực hiện tốt trách nhiệm pháp lí và trách nhiệm đạo đức trong quá trình hoạt động sản xuất kinh doanh.", ans: true },
+                    { key: "b", text: "Việc bỏ qua yếu tố về môi trường cũng như lắp ráp sản phẩm có giá rẻ hơn để tối ưu hóa lợi nhuận là phù hợp với trách nhiệm kinh tế của doanh nghiệp.", ans: false },
+                    { key: "c", text: "Việc công ty cố tình né tránh nghĩa vụ đóng bảo hiểm xã hội bắt buộc cho người lao động là biểu hiện của trách nhiệm đạo đức.", ans: false },
+                    { key: "d", text: "Bên cạnh việc khắc phục các vi phạm và thực hiện đầy đủ nghĩa vụ pháp lí, công ty của ông S có thể tham gia các hoạt động từ thiện, nhân đạo để góp phần xây dựng uy tín và thương hiệu.", ans: true }
+                ]
+            },
+            {
+                id: "p2_12", num: 12, topic: 3,
+                stem: "Đọc đoạn thông tin sau: \"Công ty cổ phần chế biến thủy sản M hoạt động trong lĩnh vực xuất khẩu tôm đông lạnh. Trong quá trình sản xuất, ban giám đốc công ty luôn chú trọng cải tiến quy trình để tạo ra sản phẩm chất lượng cao, trả lương và đóng bảo hiểm đầy đủ cho 400 công nhân. Tuy nhiên, để tiết kiệm chi phí vận hành trong giai đoạn đơn hàng sụt giảm, giám đốc công ty đã chỉ đạo bộ phận kỹ thuật lén xả trực tiếp nước thải chưa qua xử lí ra sông vào ban đêm, gây ô nhiễm nguồn nước và làm cá nuôi của người dân quanh vùng chết hàng loạt.\"",
+                items: [
+                    { key: "a", text: "Công ty M đã thực hiện một số nội dung của trách nhiệm kinh tế nhưng vi phạm nghiêm trọng trách nhiệm pháp lí và trách nhiệm đạo đức đối với cộng đồng.", ans: true },
+                    { key: "b", text: "Hành vi xả nước thải chưa qua xử lí ra môi trường của công ty M là biểu hiện thiếu trách nhiệm xã hội, cần bị lên án và xử lí nghiêm theo quy định của pháp luật.", ans: true },
+                    { key: "c", text: "Khi tham gia điều hành doanh nghiệp, người quản lí có quyền cắt giảm chi phí bảo vệ môi trường bằng cách xả nước thải chưa qua xử lí để duy trì lợi nhuận cho doanh nghiệp trong giai đoạn khó khăn.", ans: false },
+                    { key: "d", text: "Nếu là nhân viên kỹ thuật của công ty M, công dân có trách nhiệm góp ý với ban lãnh đạo chấm dứt hành vi gây ô nhiễm hoặc báo cáo với cơ quan chức năng có thẩm quyền để bảo vệ môi trường.", ans: true }
+                ]
+            },
+            {
+                id: "p2_13", num: 13, topic: 3,
+                stem: "Đọc đoạn thông tin sau: Công ty Y hoạt động trong lĩnh vực truyền thông. Trong nhiều năm qua, công ty thường xuyên thực hiện hoạt động quyên góp từ thiện giúp đỡ nhân dân các vùng gặp khó khăn, hoạn nạn. Công ty còn xây dựng nhà tình nghĩa cho những gia đình có công với đất nước, tặng sách giáo khoa cho hàng chục thư viện ở các trường phổ thông. Bên cạnh đó, công ty còn thực hiện đầy đủ các chế độ bảo đảm quyền lợi người lao động theo quy định của pháp luật, tạo mối quan hệ gắn bó giữa cán bộ, công nhân viên và công ty.",
+                items: [
+                    { key: "a", text: "Công ty Y thường xuyên thực hiện hoạt động quyên góp từ thiện giúp đỡ nhân dân các vùng gặp khó khăn, hoạn nạn là thực hiện trách nhiệm đạo đức.", ans: false, exp: "Sai. Quyên góp từ thiện tự nguyện cho cộng đồng thuộc trách nhiệm nhân văn." },
+                    { key: "b", text: "Công ty Y đã tặng sách giáo khoa cho hàng chục thư viện ở các trường phổ thông là thực hiện trách nhiệm nhân văn.", ans: true },
+                    { key: "c", text: "Công ty Y thực hiện đầy đủ các chế độ bảo đảm quyền lợi của người lao động theo quy định của pháp luật là thực hiện trách nhiệm nhân văn.", ans: false, exp: "Sai. Thực hiện chế độ theo quy định pháp luật là trách nhiệm pháp lí." },
+                    { key: "d", text: "Công ty Y xây dựng nhà tình nghĩa cho những gia đình có công với đất nước là thực hiện trách nhiệm pháp lí.", ans: false, exp: "Sai. Xây dựng nhà tình nghĩa tự nguyện là trách nhiệm nhân văn." }
+                ]
+            },
+            {
+                id: "p2_14", num: 14, topic: 3,
+                stem: "Công ty Z hoạt động trong lĩnh vực công nghệ thông tin. Công ty thường xuyên phát triển các phần mềm có chất lượng, đáp ứng nhu cầu sử dụng của doanh nghiệp và cộng đồng. Ngoài ra, công ty còn tổ chức các khóa đào tạo miễn phí về kỹ năng công nghệ cho người lao động và sinh viên. Công ty Z cam kết thực hiện các tiêu chuẩn bảo mật thông tin để bảo đảm quyền lợi cho nhân viên.",
+                items: [
+                    { key: "a", text: "Việc phát triển các phần mềm có chất lượng, đáp ứng nhu cầu sử dụng của doanh nghiệp và cộng đồng là biểu hiện của trách nhiệm kinh tế của công ty Z.", ans: true },
+                    { key: "b", text: "Tổ chức các khóa đào tạo miễn phí cho người lao động là hành vi vi phạm trách nhiệm nhân văn của công ty.", ans: false },
+                    { key: "c", text: "Cam kết bảo mật thông tin không liên quan đến trách nhiệm đạo đức của công ty.", ans: false },
+                    { key: "d", text: "Công ty Z không có trách nhiệm xã hội nào đối với cộng đồng.", ans: false }
+                ]
+            },
+            {
+                id: "p2_15", num: 15, topic: 3,
+                stem: "Công ty K chuyên sản xuất và kinh doanh thực phẩm. Trong quá trình điều hành doanh nghiệp, anh H luôn yêu cầu kiểm soát chất lượng nguyên liệu, bảo đảm quyền lợi của người lao động và thực hiện đầy đủ nghĩa vụ thuế. Tuy nhiên, một số doanh nghiệp cùng ngành lại sử dụng nguyên liệu không rõ nguồn gốc, xả nước thải chưa qua xử lí ra môi trường nhằm giảm chi phí sản xuất.",
+                items: [
+                    { key: "a", text: "Khi tham gia điều hành doanh nghiệp, anh H có trách nhiệm bảo đảm chất lượng sản phẩm, bảo vệ quyền lợi người tiêu dùng và người lao động.", ans: true },
+                    { key: "b", text: "Việc doanh nghiệp thực hiện đầy đủ nghĩa vụ thuế và bảo vệ môi trường là biểu hiện của trách nhiệm xã hội đối với cộng đồng.", ans: true },
+                    { key: "c", text: "Doanh nghiệp có thể sử dụng nguyên liệu không rõ nguồn gốc nếu việc đó giúp giảm chi phí và tăng lợi nhuận kinh doanh.", ans: false },
+                    { key: "d", text: "Việc xử lí chất thải là trách nhiệm riêng của cơ quan nhà nước, doanh nghiệp không cần chủ động thực hiện.", ans: false }
+                ]
+            },
+
+            // --- CHỦ ĐỀ 4: QUẢN LÍ THU, CHI TRONG GIA ĐÌNH (Câu 16 - 20) ---
+            {
+                id: "p2_16", num: 16, topic: 4,
+                stem: "Gia đình anh A có tổng thu nhập hằng tháng là 30.000.000 đồng. Gia đình anh đã dự kiến phân bổ nguồn thu nhập gồm: chi tiêu thiết yếu là 15.000.000 đồng, chi tiêu không thiết yếu là 5.000.000 đồng. Anh A gửi tiết kiệm 6.000.000 đồng và chi cho quỹ dự phòng là 2.000.000 đồng. Cuối tháng, gia đình anh A lại phát sinh thêm khoản chi sửa chữa đồ gia dụng là 1.500.000 đồng.",
+                items: [
+                    { key: "a", text: "Lập kế hoạch thu, chi giúp gia đình anh A sử dụng nguồn thu nhập hợp lý và góp phần thực hiện các mục tiêu tài chính.", ans: true },
+                    { key: "b", text: "Tổng số tiền gia đình dự kiến phân bổ là 28.000.000 đồng, chiếm khoảng 93,3% tổng thu nhập.", ans: true, exp: "Đúng. 15tr + 5tr + 6tr + 2tr = 28tr; 28 / 30 = 93,33%." },
+                    { key: "c", text: "Sau khi phát sinh khoản chi sửa chữa đồ gia dụng, gia đình vẫn còn dư 500.000 đồng nếu giữ nguyên các khoản phân bổ ban đầu.", ans: true, exp: "Đúng. 30tr - 28tr - 1,5tr = 0,5 triệu (500.000 đồng)." },
+                    { key: "d", text: "Việc gia đình anh A dành một khoản tiền cho tiết kiệm và quỹ dự phòng thể hiện sự chủ động trong quản lí tài chính, góp phần ứng phó với những tình huống phát sinh.", ans: true }
+                ]
+            },
+            {
+                id: "p2_17", num: 17, topic: 4,
+                stem: "Đọc đoạn thông tin sau: \"Gia đình anh P và chị L có hai con đang học THPT, tổng thu nhập hằng tháng của hai vợ chồng là 24 triệu đồng. Thời gian gần đây, do thường xuyên mua sắm quần áo, đồ công nghệ theo các chương trình khuyến mãi trên mạng xã hội và ăn uống ngoài hàng vào cuối tuần nên cuối tháng gia đình thường xuyên rơi vào tình trạng thiếu hụt tiền bạc, không có khoản tiết kiệm dự phòng. Trước tình hình đó, hai vợ chồng đã họp gia đình cùng hai con để thống nhất lập lại kế hoạch thu, chi theo quy tắc: 50% cho chi tiêu thiết yếu, 30% cho các nhu cầu linh hoạt và 20% tiết kiệm bắt buộc.\"",
+                items: [
+                    { key: "a", text: "Nguyên nhân chính khiến gia đình anh P rơi vào tình trạng thiếu hụt tài chính là do chi tiêu thiếu kế hoạch, chưa phân biệt rõ giữa nhu cầu thiết yếu và mong muốn nhất thời.", ans: true },
+                    { key: "b", text: "Việc anh P và chị L tổ chức họp bàn công khai với các con để thống nhất kế hoạch chi tiêu giúp nâng cao ý thức tiết kiệm và trách nhiệm của từng thành viên trong gia đình.", ans: true },
+                    { key: "c", text: "Với mức thu nhập 24 triệu đồng/tháng, nếu thực hiện đúng kế hoạch mới, mỗi tháng gia đình anh P sẽ tích lũy được khoản tiết kiệm là 4,8 triệu đồng để dự phòng rủi ro.", ans: true, exp: "Đúng. 20% × 24 triệu = 4,8 triệu đồng." },
+                    { key: "d", text: "Là học sinh THPT chưa tạo ra thu nhập, hai người con của anh P không có trách nhiệm gì trong việc quản lí thu, chi của gia đình.", ans: false }
+                ]
+            },
+            {
+                id: "p2_18", num: 18, topic: 4,
+                stem: "Đọc đoạn thông tin sau: Tổng kết kinh doanh cuối năm, anh N được thưởng 50 triệu đồng do vượt chỉ tiêu doanh thu bán hàng. Với số tiền này, anh N quyết định mua cho con gái một chiếc xe đạp để đáp ứng nhu cầu đi lại cần thiết khi đến trường; anh đưa tiền cho vợ mua một chiếc nhẫn hai chỉ vàng để làm trang sức. Số tiền còn lại, anh đưa vợ con đi du lịch nhằm thư giãn, giải tỏa căng thẳng, mệt mỏi sau một năm làm việc và học tập vất vả. Theo anh N, việc phân bổ khoản tiền thưởng hợp lí không chỉ đáp ứng nhu cầu của các thành viên mà còn góp phần nâng cao chất lượng cuộc sống gia đình.",
+                items: [
+                    { key: "a", text: "Khoản tiền thưởng 50 triệu đồng của anh N thuộc loại thu nhập thụ động.", ans: false, exp: "Sai. Tiền thưởng từ kết quả lao động/kinh doanh trực tiếp là thu nhập chủ động." },
+                    { key: "b", text: "Tiền anh N mua xe đạp để đáp ứng nhu cầu đi lại cần thiết của con gái khi đến trường thuộc khoản chi thiết yếu.", ans: true },
+                    { key: "c", text: "Chiếc nhẫn vàng vợ anh N mua để làm trang sức thuộc khoản chi không thiết yếu.", ans: true },
+                    { key: "d", text: "Tiền anh N đưa vợ con đi du lịch nhằm tái tạo sức lao động nên thuộc khoản chi thiết yếu.", ans: false, exp: "Sai. Du lịch giải trí được xếp vào nhóm chi tiêu không thiết yếu (linh hoạt/mong muốn)." }
+                ]
+            },
+            {
+                id: "p2_19", num: 19, topic: 4,
+                stem: "Gia đình chị H có 6 người, sống ở thành phố. Bố chồng công tác tại một cơ quan Nhà nước có mức lương tháng là 7,5 triệu đồng, mẹ chồng đã nghỉ hưu với mức lương hưu 5,5 triệu đồng/tháng. Chồng là công nhân ở một nhà máy với mức lương tháng là 15 triệu đồng, chị có mức lương tháng là 12 triệu đồng, con trai lớn học năm nhất đại học và một con học lớp 12. Đầu năm, cả gia đình thống nhất sử dụng tổng thu nhập hằng tháng của các thành viên để dành 60% cho chi tiêu thiết yếu, 20% cho chi tiêu không thiết yếu và 20% tiết kiệm mua xe máy trị giá 56 triệu đồng. Giả sử số tiền tiết kiệm ban đầu bằng 0, thu nhập không thay đổi và không tính lãi.",
+                items: [
+                    { key: "a", text: "Chi tiêu thiết yếu mỗi tháng của gia đình chị H là 24 triệu đồng; sau 7 tháng, gia đình tiết kiệm đủ tiền mua xe máy.", ans: true, exp: "Đúng. Tổng thu nhập = 7,5 + 5,5 + 15 + 12 = 40tr/tháng. Chi thiết yếu = 60% × 40tr = 24tr. Tiết kiệm = 20% × 40tr = 8tr/tháng => 56tr / 8tr = 7 tháng." },
+                    { key: "b", text: "Tổng chi tiêu mỗi tháng của gia đình chị H là 32 triệu đồng; sau 7 tháng, gia đình tiết kiệm đủ tiền mua xe máy.", ans: true, exp: "Đúng. Tổng chi tiêu = (60% + 20%) × 40tr = 32 triệu đồng." },
+                    { key: "c", text: "Chi tiêu thiết yếu nhà chị H là 20 triệu, sau 6 tháng anh chị mua xe máy.", ans: false },
+                    { key: "d", text: "Chi tiêu thiết yếu nhà chị H là 22 triệu, sau 8 tháng anh chị mua xe máy.", ans: false }
+                ]
+            },
+            {
+                id: "p2_20", num: 20, topic: 4,
+                stem: "Gia đình bạn N thống nhất lập kế hoạch thu, chi hằng tháng để bảo đảm các nhu cầu thiết yếu và tiết kiệm. Bạn N chưa có thu nhập riêng, chủ động theo dõi chi tiêu cá nhân, sử dụng tiền sinh hoạt phí hợp lí và trao đổi với bố mẹ khi có khoản chi lớn phát sinh.",
+                items: [
+                    { key: "a", text: "Bạn N cần theo dõi chi tiêu cá nhân để điều chỉnh thói quen mua sắm, tránh chi vượt quá khả năng tài chính.", ans: true },
+                    { key: "b", text: "Bạn N có trách nhiệm sử dụng tiết kiệm, hợp lí các nguồn tài chính được gia đình phân bổ.", ans: true },
+                    { key: "c", text: "Khi phát sinh khoản chi ngoài dự kiến, bạn N nên trao đổi với gia đình để cân nhắc mức độ cần thiết và khả năng đáp ứng.", ans: true },
+                    { key: "d", text: "Vì chưa trực tiếp tạo ra thu nhập, bạn N không cần tham gia quản lí thu, chi và chỉ cần sử dụng tiền theo nhu cầu cá nhân.", ans: false }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. APPLICATION STATE & STORAGE MANAGEMENT
+        // =========================================================================
+        const STORAGE_KEY = "gdktpl12_hk1_2026_quiz_state_v1";
+
+        let state = {
+            topicFilter: "all",       // "all", "part1", "part2", "1", "2", "3", "4"
+            mode: "exam",             // "exam" | "practice"
+            shuffleQ: false,
+            shuffleOpt: false,
+            onlyWrongFilter: false,   // When true, renders only wrong/incomplete questions (for retry wrong mode)
+            viewOnlyWrongAfterSubmit: false,
+            submitted: false,
+            elapsedSeconds: 0,
+            // Answers map:
+            // For Part 1: { "p1_1": 0 } (stores original option index 0..3)
+            // For Part 2: { "p2_1": { a: true, b: false, c: null, d: null } }
+            answers: {},
+            // Order & option mapping for current session
+            p1Order: PART1_DATA.map(q => q.id),
+            p2Order: PART2_DATA.map(q => q.id),
+            optOrders: {} // { "p1_1": [0, 1, 2, 3] }
+        };
+
+        let timerInterval = null;
+        let activeQuestionsP1 = [];
+        let activeQuestionsP2 = [];
+
+        // Initialize default option orders
+        function initDefaultOrders() {
+            state.p1Order = PART1_DATA.map(q => q.id);
+            state.p2Order = PART2_DATA.map(q => q.id);
+            state.optOrders = {};
+            PART1_DATA.forEach(q => {
+                state.optOrders[q.id] = [0, 1, 2, 3];
+            });
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn("Could not save state to localStorage:", e);
+            }
+        }
+
+        function loadState() {
+            initDefaultOrders();
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = { ...state, ...parsed };
+                    // Ensure optOrders exists for all questions
+                    PART1_DATA.forEach(q => {
+                        if (!state.optOrders[q.id]) state.optOrders[q.id] = [0, 1, 2, 3];
+                    });
+                }
+            } catch (e) {
+                console.warn("Failed to load saved state:", e);
+            }
+        }
+
+        // Fisher-Yates Shuffle
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // =========================================================================
+        // 3. FILTERING & BUILDING ACTIVE QUESTION LISTS
+        // =========================================================================
+        function buildActiveQuestions() {
+            const p1Map = Object.fromEntries(PART1_DATA.map(q => [q.id, q]));
+            const p2Map = Object.fromEntries(PART2_DATA.map(q => [q.id, q]));
+
+            let list1 = state.p1Order.map(id => p1Map[id]).filter(Boolean);
+            let list2 = state.p2Order.map(id => p2Map[id]).filter(Boolean);
+
+            const tf = state.topicFilter;
+            if (tf === "part1") {
+                list2 = [];
+            } else if (tf === "part2") {
+                list1 = [];
+            } else if (["1", "2", "3", "4"].includes(tf)) {
+                const topicNum = Number(tf);
+                list1 = list1.filter(q => q.topic === topicNum);
+                list2 = list2.filter(q => q.topic === topicNum);
+            }
+
+            if (state.onlyWrongFilter && state.wrongIds) {
+                list1 = list1.filter(q => state.wrongIds.includes(q.id));
+                list2 = list2.filter(q => state.wrongIds.includes(q.id));
+            }
+
+            activeQuestionsP1 = list1;
+            activeQuestionsP2 = list2;
+        }
+
+        // =========================================================================
+        // 4. TIMER LOGIC
+        // =========================================================================
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startTimer() {
+            stopTimer();
+            document.getElementById("timer-display").textContent = formatTime(state.elapsedSeconds);
+            if (state.submitted) return;
+            timerInterval = setInterval(() => {
+                if (!state.submitted) {
+                    state.elapsedSeconds++;
+                    document.getElementById("timer-display").textContent = formatTime(state.elapsedSeconds);
+                    if (state.elapsedSeconds % 5 === 0) saveState();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        // =========================================================================
+        // 5. ANSWER CHECKING & PROGRESS HELPERS
+        // =========================================================================
+        function isP1Answered(qId) {
+            return state.answers[qId] !== undefined && state.answers[qId] !== null;
+        }
+
+        function isP2Answered(qId) {
+            const ansObj = state.answers[qId];
+            if (!ansObj) return false;
+            return ['a', 'b', 'c', 'd'].every(k => ansObj[k] === true || ansObj[k] === false);
+        }
+
+        function isP2Partial(qId) {
+            const ansObj = state.answers[qId];
+            if (!ansObj) return false;
+            const count = ['a', 'b', 'c', 'd'].filter(k => ansObj[k] === true || ansObj[k] === false).length;
+            return count > 0 && count < 4;
+        }
+
+        function getP2CorrectSubCount(q) {
+            const ansObj = state.answers[q.id] || {};
+            let correctCount = 0;
+            q.items.forEach(item => {
+                if (ansObj[item.key] === item.ans) correctCount++;
+            });
+            return correctCount;
+        }
+
+        // Standard MOET 2025+ scoring for True/False question:
+        // 1 correct -> 0.1, 2 correct -> 0.25, 3 correct -> 0.5, 4 correct -> 1.0
+        function getP2MoetScore(correctCount) {
+            if (correctCount === 1) return 0.1;
+            if (correctCount === 2) return 0.25;
+            if (correctCount === 3) return 0.5;
+            if (correctCount === 4) return 1.0;
+            return 0;
+        }
+
+        // =========================================================================
+        // 6. RENDERING UI (QUESTIONS & NAVIGATION PALETTE)
+        // =========================================================================
+        const LETTERS = ["A", "B", "C", "D"];
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderAll() {
+            buildActiveQuestions();
+            syncControlsUI();
+            renderQuestions();
+            renderPalettes();
+            updateProgressIndicators();
+            if (state.submitted) {
+                renderResultBanner();
+            } else {
+                document.getElementById("result-banner").classList.add("hidden");
+            }
+            lucide.createIcons();
+        }
+
+        function syncControlsUI() {
+            document.getElementById("quick-topic-select").value = state.topicFilter;
+            document.getElementById("quick-mode-select").value = state.mode;
+            document.getElementById("modal-topic-select").value = state.topicFilter;
+            document.getElementById("modal-mode-select").value = state.mode;
+            document.getElementById("modal-shuffle-q").checked = state.shuffleQ;
+            document.getElementById("modal-shuffle-opt").checked = state.shuffleOpt;
+
+            const badge = document.getElementById("active-mode-badge");
+            if (state.mode === "practice") {
+                badge.textContent = "Chế độ: Luyện tập (Xem đáp án ngay)";
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200";
+            } else {
+                badge.textContent = "Chế độ: Thi thử (Chấm khi nộp)";
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+            }
+
+            const submitBtns = ["top-submit-btn", "bottom-submit-btn", "sidebar-submit-btn"];
+            submitBtns.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (state.submitted) {
+                    el.classList.add("opacity-50", "pointer-events-none");
+                } else {
+                    el.classList.remove("opacity-50", "pointer-events-none");
+                }
+            });
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById("questions-container");
+            let html = "";
+            let lastRenderedPassage = null;
+            let lastTopicP1 = null;
+            let lastTopicP2 = null;
+
+            // --- RENDER PART I ---
+            if (activeQuestionsP1.length > 0) {
+                html += `
+                    <div class="bg-gradient-to-r from-indigo-900 to-brand-800 text-white rounded-2xl p-4 sm:p-5 shadow-sm">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-200">Phần I (${activeQuestionsP1.length} câu)</span>
+                                <h3 class="text-base sm:text-lg font-extrabold mt-0.5">TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN</h3>
+                            </div>
+                            <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-medium">Chọn 01 phương án đúng nhất</span>
+                        </div>
+                    </div>
+                `;
+
+                activeQuestionsP1.forEach((q, idx) => {
+                    // Topic divider if not shuffled
+                    if (!state.shuffleQ && q.topic !== lastTopicP1) {
+                        lastTopicP1 = q.topic;
+                        html += `
+                            <div class="flex items-center gap-2 pt-2 pb-1 px-1">
+                                <span class="w-2 h-6 rounded-full bg-brand-600"></span>
+                                <h4 class="text-sm sm:text-base font-bold text-brand-800">${TOPICS[q.topic]}</h4>
+                            </div>
+                        `;
+                    }
+
+                    // Passage box if question belongs to a group passage
+                    if (q.passage && q.passage !== lastRenderedPassage) {
+                        lastRenderedPassage = q.passage;
+                        const pText = PASSAGES[q.passage] || "";
+                        const lines = pText.split("\n");
+                        html += `
+                            <div class="bg-indigo-50/90 border border-indigo-200 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-gray-800 leading-relaxed shadow-2xs">
+                                <div class="font-bold text-indigo-900 mb-1.5 flex items-center gap-1.5">
+                                    <i data-lucide="file-text" class="w-4 h-4 text-indigo-600"></i>
+                                    <span>${escapeHtml(lines[0])}</span>
+                                </div>
+                                <p class="text-gray-700">${escapeHtml(lines.slice(1).join(" "))}</p>
+                            </div>
+                        `;
+                    } else if (!q.passage) {
+                        lastRenderedPassage = null;
+                    }
+
+                    const userAns = state.answers[q.id];
+                    const showFeedback = state.submitted || (state.mode === "practice" && isP1Answered(q.id));
+                    const isCorrect = userAns === q.ans;
+
+                    // Hide if user toggled "Only show wrong" after submit
+                    if (state.submitted && state.viewOnlyWrongAfterSubmit && isCorrect) {
+                        return;
+                    }
+
+                    let cardBorder = "border-gray-200";
+                    if (showFeedback) {
+                        cardBorder = isCorrect ? "border-emerald-400 ring-1 ring-emerald-400/30" : "border-rose-400 ring-1 ring-rose-400/30";
+                    } else if (isP1Answered(q.id)) {
+                        cardBorder = "border-brand-300";
+                    }
+
+                    const optOrder = state.optOrders[q.id] || [0, 1, 2, 3];
+
+                    let optionsHtml = optOrder.map((origIdx, displayIdx) => {
+                        const letter = LETTERS[displayIdx];
+                        const optText = q.opts[origIdx];
+                        const isSelected = userAns === origIdx;
+                        const isActualCorrect = origIdx === q.ans;
+
+                        let btnClass = "border-gray-200 bg-white hover:bg-gray-50 text-gray-800";
+                        let badgeClass = "bg-gray-100 text-gray-700 border-gray-300";
+                        let statusIcon = "";
+
+                        if (showFeedback) {
+                            if (isActualCorrect) {
+                                btnClass = "border-emerald-500 bg-emerald-50/90 text-emerald-950 font-medium";
+                                badgeClass = "bg-emerald-600 text-white border-emerald-600";
+                                statusIcon = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 ml-auto"></i>`;
+                            } else if (isSelected && !isActualCorrect) {
+                                btnClass = "border-rose-500 bg-rose-50/90 text-rose-950";
+                                badgeClass = "bg-rose-600 text-white border-rose-600";
+                                statusIcon = `<i data-lucide="x-circle" class="w-4 h-4 text-rose-600 shrink-0 ml-auto"></i>`;
+                            } else {
+                                btnClass = "border-gray-200 bg-gray-50/50 text-gray-500 opacity-75";
+                            }
+                        } else if (isSelected) {
+                            btnClass = "border-brand-600 bg-brand-50/80 text-brand-950 font-medium shadow-2xs";
+                            badgeClass = "bg-brand-600 text-white border-brand-600";
+                        }
+
+                        const disabledAttr = (state.submitted || (state.mode === "practice" && isP1Answered(q.id))) ? "disabled" : "";
+
+                        return `
+                            <button type="button" ${disabledAttr} onclick="selectP1Option('${q.id}', ${origIdx})"
+                                class="option-btn w-full text-left p-3 sm:p-3.5 rounded-xl border ${btnClass} flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-lg border ${badgeClass} flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                                    ${letter}
+                                </span>
+                                <span class="text-xs sm:text-sm leading-relaxed flex-1 pt-0.5">${escapeHtml(optText)}</span>
+                                ${statusIcon}
+                            </button>
+                        `;
+                    }).join("");
+
+                    let feedbackBox = "";
+                    if (showFeedback) {
+                        const correctDisplayIdx = optOrder.indexOf(q.ans);
+                        const correctLetter = LETTERS[correctDisplayIdx];
+                        feedbackBox = `
+                            <div class="mt-3 pt-3 border-t border-gray-100 text-xs sm:text-sm flex flex-col gap-1">
+                                <div class="flex items-center gap-1.5 font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                                    <i data-lucide="${isCorrect ? 'check' : 'info'}" class="w-4 h-4"></i>
+                                    <span>${isCorrect ? 'Chính xác!' : `Chưa chính xác. Đáp án đúng là: ${correctLetter}`}</span>
+                                </div>
+                                ${q.exp ? `<p class="text-gray-600 bg-gray-50 p-2.5 rounded-lg border border-gray-200/70 mt-1"><strong>Giải thích:</strong> ${escapeHtml(q.exp)}</p>` : ""}
+                            </div>
+                        `;
+                    }
+
+                    const displayLabel = state.shuffleQ ? `Câu ${idx + 1} (Gốc: Câu ${q.num})` : `Câu ${q.num}`;
+
+                    html += `
+                        <div id="card-${q.id}" class="question-card bg-white rounded-2xl shadow-2xs border ${cardBorder} p-4 sm:p-6 transition">
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div class="text-xs sm:text-sm font-bold text-gray-900 leading-relaxed whitespace-pre-line">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 font-extrabold mr-1.5 border border-brand-200/70">${displayLabel}</span>
+                                    ${escapeHtml(q.q)}
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2.5">
+                                ${optionsHtml}
+                            </div>
+                            ${feedbackBox}
+                        </div>
+                    `;
+                });
+            }
+
+            // --- RENDER PART II ---
+            if (activeQuestionsP2.length > 0) {
+                html += `
+                    <div class="bg-gradient-to-r from-teal-900 to-emerald-800 text-white rounded-2xl p-4 sm:p-5 shadow-sm mt-6">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Phần II (${activeQuestionsP2.length} câu × 4 ý)</span>
+                                <h3 class="text-base sm:text-lg font-extrabold mt-0.5">TRẮC NGHIỆM ĐÚNG – SAI</h3>
+                            </div>
+                            <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-medium">Trong mỗi ý a), b), c), d), chọn Đúng hoặc Sai</span>
+                        </div>
+                    </div>
+                `;
+
+                activeQuestionsP2.forEach((q, idx) => {
+                    if (!state.shuffleQ && q.topic !== lastTopicP2) {
+                        lastTopicP2 = q.topic;
+                        html += `
+                            <div class="flex items-center gap-2 pt-2 pb-1 px-1">
+                                <span class="w-2 h-6 rounded-full bg-emerald-600"></span>
+                                <h4 class="text-sm sm:text-base font-bold text-emerald-900">${TOPICS[q.topic]}</h4>
+                            </div>
+                        `;
+                    }
+
+                    const ansObj = state.answers[q.id] || {};
+                    const isComplete = isP2Answered(q.id);
+                    const showFeedback = state.submitted || (state.mode === "practice" && isComplete);
+                    const correctSubCount = getP2CorrectSubCount(q);
+                    const allSubCorrect = correctSubCount === 4;
+
+                    if (state.submitted && state.viewOnlyWrongAfterSubmit && allSubCorrect) {
+                        return;
+                    }
+
+                    let cardBorder = "border-gray-200";
+                    if (showFeedback) {
+                        cardBorder = allSubCorrect ? "border-emerald-400 ring-1 ring-emerald-400/30" : "border-rose-400 ring-1 ring-rose-400/30";
+                    } else if (isComplete) {
+                        cardBorder = "border-brand-300";
+                    }
+
+                    const displayLabel = state.shuffleQ ? `Câu ${idx + 1} (Phần II - Câu ${q.num})` : `Câu ${q.num}`;
+
+                    const itemsHtml = q.items.map(item => {
+                        const userChoice = ansObj[item.key]; // true, false, or undefined
+                        const itemFeedback = state.submitted || (state.mode === "practice" && (userChoice === true || userChoice === false));
+                        const isSubCorrect = userChoice === item.ans;
+
+                        let rowBg = "bg-gray-50/70 border-gray-200";
+                        if (itemFeedback) {
+                            rowBg = isSubCorrect ? "bg-emerald-50/70 border-emerald-300" : "bg-rose-50/70 border-rose-300";
+                        }
+
+                        const trueSelected = userChoice === true;
+                        const falseSelected = userChoice === false;
+
+                        let trueBtnStyle = trueSelected
+                            ? "bg-brand-600 text-white border-brand-600 font-bold shadow-2xs"
+                            : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100";
+
+                        let falseBtnStyle = falseSelected
+                            ? "bg-brand-600 text-white border-brand-600 font-bold shadow-2xs"
+                            : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100";
+
+                        if (itemFeedback) {
+                            if (item.ans === true) {
+                                trueBtnStyle = "bg-emerald-600 text-white border-emerald-600 font-bold";
+                                falseBtnStyle = falseSelected ? "bg-rose-600 text-white border-rose-600 font-bold" : "bg-white text-gray-400 border-gray-200 opacity-60";
+                            } else {
+                                falseBtnStyle = "bg-emerald-600 text-white border-emerald-600 font-bold";
+                                trueBtnStyle = trueSelected ? "bg-rose-600 text-white border-rose-600 font-bold" : "bg-white text-gray-400 border-gray-200 opacity-60";
+                            }
+                        }
+
+                        const disabledAttr = (state.submitted || (state.mode === "practice" && (userChoice === true || userChoice === false))) ? "disabled" : "";
+
+                        return `
+                            <div class="p-3 sm:p-3.5 rounded-xl border ${rowBg} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="text-xs sm:text-sm text-gray-800 leading-relaxed flex-1">
+                                    <span class="font-bold text-gray-900 mr-1">${item.key})</span>
+                                    <span>${escapeHtml(item.text)}</span>
+                                    ${itemFeedback ? `
+                                        <div class="mt-1.5 text-[11px] sm:text-xs font-semibold ${isSubCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                                            ${isSubCorrect ? '✓ Đúng' : `✗ Sai (Đáp án: ${item.ans ? 'Đúng' : 'Sai'})`}
+                                            ${item.exp ? `<span class="block font-normal text-gray-600 mt-0.5">${escapeHtml(item.exp)}</span>` : ""}
+                                        </div>
+                                    ` : ""}
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                                    <button type="button" ${disabledAttr} onclick="selectP2Option('${q.id}', '${item.key}', true)"
+                                        class="px-3.5 py-2 rounded-lg border text-xs transition ${trueBtnStyle}">
+                                        Đúng
+                                    </button>
+                                    <button type="button" ${disabledAttr} onclick="selectP2Option('${q.id}', '${item.key}', false)"
+                                        class="px-3.5 py-2 rounded-lg border text-xs transition ${falseBtnStyle}">
+                                        Sai
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join("");
+
+                    let p2ScoreSummary = "";
+                    if (showFeedback) {
+                        const pts = getP2MoetScore(correctSubCount);
+                        p2ScoreSummary = `
+                            <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between text-xs sm:text-sm">
+                                <span class="font-bold ${allSubCorrect ? 'text-emerald-700' : 'text-amber-700'}">
+                                    Đúng ${correctSubCount}/4 ý
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-gray-100 font-bold text-gray-800">
+                                    Điểm chuẩn Bộ GD: +${pts.toFixed(2).replace(/\.00$/, '.0')} điểm
+                                </span>
+                            </div>
+                        `;
+                    }
+
+                    html += `
+                        <div id="card-${q.id}" class="question-card bg-white rounded-2xl shadow-2xs border ${cardBorder} p-4 sm:p-6 transition">
+                            <div class="text-xs sm:text-sm text-gray-800 leading-relaxed mb-4 bg-gray-50 p-3.5 sm:p-4 rounded-xl border border-gray-200/80">
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-extrabold mr-1.5 mb-1">${displayLabel}</span>
+                                <span>${escapeHtml(q.stem)}</span>
+                            </div>
+                            <div class="space-y-2.5">
+                                ${itemsHtml}
+                            </div>
+                            ${p2ScoreSummary}
+                        </div>
+                    `;
+                });
+            }
+
+            if (activeQuestionsP1.length === 0 && activeQuestionsP2.length === 0) {
+                html = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-gray-200">
+                        <p class="text-gray-600 font-medium">Không có câu hỏi nào phù hợp với bộ lọc hiện tại.</p>
+                        <button onclick="resetFilterToAll()" class="mt-3 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold">Hiển thị toàn bộ đề</button>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function renderPalettes() {
+            const buildGridHtml = () => {
+                let out = "";
+                if (activeQuestionsP1.length > 0) {
+                    out += `<div>
+                        <div class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Phần I (${activeQuestionsP1.length} câu)</div>
+                        <div class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5">`;
+                    activeQuestionsP1.forEach((q, idx) => {
+                        const answered = isP1Answered(q.id);
+                        const isCorrect = state.answers[q.id] === q.ans;
+                        const showFeedback = state.submitted || (state.mode === "practice" && answered);
+
+                        let btnCls = "bg-gray-50 text-gray-700 border-gray-200 hover:border-brand-400";
+                        if (showFeedback) {
+                            btnCls = isCorrect
+                                ? "bg-emerald-500 text-white border-emerald-500 font-bold"
+                                : "bg-rose-500 text-white border-rose-500 font-bold";
+                        } else if (answered) {
+                            btnCls = "bg-brand-600 text-white border-brand-600 font-bold";
+                        }
+
+                        const label = state.shuffleQ ? (idx + 1) : q.num;
+                        out += `<button onclick="scrollToQuestion('${q.id}')" class="h-8 rounded-lg border text-xs transition flex items-center justify-center ${btnCls}">${label}</button>`;
+                    });
+                    out += `</div></div>`;
+                }
+
+                if (activeQuestionsP2.length > 0) {
+                    out += `<div>
+                        <div class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Phần II - Đúng/Sai (${activeQuestionsP2.length} câu)</div>
+                        <div class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5">`;
+                    activeQuestionsP2.forEach((q, idx) => {
+                        const complete = isP2Answered(q.id);
+                        const partial = isP2Partial(q.id);
+                        const allCorrect = getP2CorrectSubCount(q) === 4;
+                        const showFeedback = state.submitted || (state.mode === "practice" && complete);
+
+                        let btnCls = "bg-gray-50 text-gray-700 border-gray-200 hover:border-brand-400";
+                        if (showFeedback) {
+                            btnCls = allCorrect
+                                ? "bg-emerald-500 text-white border-emerald-500 font-bold"
+                                : "bg-rose-500 text-white border-rose-500 font-bold";
+                        } else if (complete) {
+                            btnCls = "bg-brand-600 text-white border-brand-600 font-bold";
+                        } else if (partial) {
+                            btnCls = "bg-brand-100 text-brand-800 border-brand-400 font-bold";
+                        }
+
+                        const label = state.shuffleQ ? `II.${idx + 1}` : `II.${q.num}`;
+                        out += `<button onclick="scrollToQuestion('${q.id}')" class="h-8 rounded-lg border text-[11px] transition flex items-center justify-center ${btnCls}">${label}</button>`;
+                    });
+                    out += `</div></div>`;
+                }
+                return out;
+            };
+
+            const gridMarkup = buildGridHtml();
+            document.getElementById("desktop-palette-grid").innerHTML = gridMarkup;
+            document.getElementById("mobile-palette-grid").innerHTML = gridMarkup;
+        }
+
+        function updateProgressIndicators() {
+            const total = activeQuestionsP1.length + activeQuestionsP2.length;
+            let answered = 0;
+            activeQuestionsP1.forEach(q => { if (isP1Answered(q.id)) answered++; });
+            activeQuestionsP2.forEach(q => { if (isP2Answered(q.id)) answered++; });
+
+            const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+            document.getElementById("top-progress-bar").style.width = `${pct}%`;
+            document.getElementById("nav-progress-text").textContent = `${answered} / ${total} câu`;
+            document.getElementById("sidebar-progress-badge").textContent = `${answered}/${total}`;
+            document.getElementById("mobile-fab-text").textContent = `Bảng câu hỏi (${answered}/${total})`;
+            document.getElementById("bottom-answered-count").textContent = answered;
+            document.getElementById("bottom-total-count").textContent = total;
+        }
+
+        // =========================================================================
+        // 7. USER INTERACTIONS (SELECTING ANSWERS, NAVIGATION, MODALS)
+        // =========================================================================
+        function selectP1Option(qId, origOptIndex) {
+            if (state.submitted) return;
+            if (state.mode === "practice" && isP1Answered(qId)) return;
+
+            state.answers[qId] = origOptIndex;
+            saveState();
+            renderQuestions();
+            renderPalettes();
+            updateProgressIndicators();
+            lucide.createIcons();
+        }
+
+        function selectP2Option(qId, subKey, val) {
+            if (state.submitted) return;
+            if (!state.answers[qId]) state.answers[qId] = {};
+            if (state.mode === "practice" && (state.answers[qId][subKey] === true || state.answers[qId][subKey] === false)) {
+                return;
+            }
+
+            state.answers[qId][subKey] = val;
+            saveState();
+            renderQuestions();
+            renderPalettes();
+            updateProgressIndicators();
+            lucide.createIcons();
+        }
+
+        function scrollToQuestion(qId) {
+            toggleMobilePalette(false);
+            if (state.submitted && state.viewOnlyWrongAfterSubmit) {
+                state.viewOnlyWrongAfterSubmit = false;
+                document.getElementById("toggle-filter-wrong-btn").innerHTML = `<i data-lucide="filter" class="w-4 h-4 text-gray-500"></i><span>Chỉ hiện câu sai</span>`;
+                renderQuestions();
+                lucide.createIcons();
+            }
+            const el = document.getElementById(`card-${qId}`);
+            if (el) {
+                el.scrollIntoView({ behavior: "smooth", block: "start" });
+                el.classList.remove("highlight-card");
+                void el.offsetWidth;
+                el.classList.add("highlight-card");
+            }
+        }
+
+        function toggleMobilePalette(show) {
+            const modal = document.getElementById("mobile-palette-modal");
+            if (show) modal.classList.remove("hidden");
+            else modal.classList.add("hidden");
+        }
+
+        function toggleConfigModal(show) {
+            const modal = document.getElementById("config-modal");
+            if (show) {
+                syncControlsUI();
+                modal.classList.remove("hidden");
+            } else {
+                modal.classList.add("hidden");
+            }
+        }
+
+        // Custom Modal Dialog helper (replaces alert/confirm)
+        let dialogCallback = null;
+        function openDialog({ title, message, confirmText = "Đồng ý", showCancel = true, isDanger = false, onConfirm = null }) {
+            document.getElementById("dialog-title").textContent = title;
+            document.getElementById("dialog-message").textContent = message;
+            const confirmBtn = document.getElementById("dialog-confirm-btn");
+            const cancelBtn = document.getElementById("dialog-cancel-btn");
+            const iconWrap = document.getElementById("dialog-icon-wrap");
+
+            confirmBtn.textContent = confirmText;
+            cancelBtn.style.display = showCancel ? "block" : "none";
+
+            if (isDanger) {
+                confirmBtn.className = "flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm";
+                iconWrap.className = "w-12 h-12 rounded-full bg-rose-50 text-rose-600 mx-auto flex items-center justify-center";
+            } else {
+                confirmBtn.className = "flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm";
+                iconWrap.className = "w-12 h-12 rounded-full bg-brand-50 text-brand-600 mx-auto flex items-center justify-center";
+            }
+
+            dialogCallback = onConfirm;
+            confirmBtn.onclick = () => {
+                closeDialog();
+                if (dialogCallback) dialogCallback();
+            };
+
+            document.getElementById("custom-dialog").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeDialog() {
+            document.getElementById("custom-dialog").classList.add("hidden");
+            dialogCallback = null;
+        }
+
+        // =========================================================================
+        // 8. GRADING, SUBMISSION & RETRY MODES
+        // =========================================================================
+        function confirmSubmitQuiz() {
+            if (state.submitted) return;
+            const total = activeQuestionsP1.length + activeQuestionsP2.length;
+            let answered = 0;
+            activeQuestionsP1.forEach(q => { if (isP1Answered(q.id)) answered++; });
+            activeQuestionsP2.forEach(q => { if (isP2Answered(q.id)) answered++; });
+
+            const unanswered = total - answered;
+            const msg = unanswered > 0
+                ? `Bạn đã hoàn thành ${answered}/${total} câu (còn ${unanswered} câu chưa làm hoặc chưa chọn đủ 4 ý). Bạn có chắc chắn muốn nộp bài ngay bây giờ?`
+                : `Bạn đã hoàn thành tất cả ${total}/${total} câu hỏi. Xác nhận nộp bài để xem điểm và đáp án chi tiết?`;
+
+            openDialog({
+                title: "Nộp bài kiểm tra?",
+                message: msg,
+                confirmText: "Nộp bài ngay",
+                showCancel: true,
+                onConfirm: executeSubmitQuiz
+            });
+        }
+
+        function executeSubmitQuiz() {
+            state.submitted = true;
+            stopTimer();
+
+            // Record wrong IDs for "Retry Wrong Questions"
+            const wrongIds = [];
+            activeQuestionsP1.forEach(q => {
+                if (state.answers[q.id] !== q.ans) wrongIds.push(q.id);
+            });
+            activeQuestionsP2.forEach(q => {
+                if (getP2CorrectSubCount(q) < 4) wrongIds.push(q.id);
+            });
+            state.wrongIds = wrongIds;
+
+            saveState();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderResultBanner() {
+            const banner = document.getElementById("result-banner");
+            banner.classList.remove("hidden");
+
+            let p1Correct = 0;
+            activeQuestionsP1.forEach(q => {
+                if (state.answers[q.id] === q.ans) p1Correct++;
+            });
+
+            let p2SubCorrect = 0;
+            let p2RawPoints = 0;
+            activeQuestionsP2.forEach(q => {
+                const sub = getP2CorrectSubCount(q);
+                p2SubCorrect += sub;
+                p2RawPoints += getP2MoetScore(sub);
+            });
+
+            // Raw points according to MOET: 0.25 per P1 question + up to 1.0 per P2 question
+            const p1RawPoints = p1Correct * 0.25;
+            const totalRawPoints = p1RawPoints + p2RawPoints;
+            const maxPossiblePoints = (activeQuestionsP1.length * 0.25) + (activeQuestionsP2.length * 1.0);
+
+            const scoreScale10 = maxPossiblePoints > 0 ? (totalRawPoints / maxPossiblePoints) * 10 : 0;
+
+            document.getElementById("result-score-10").textContent = scoreScale10.toFixed(2);
+            document.getElementById("result-raw-score").textContent = `${totalRawPoints.toFixed(2)} / ${maxPossiblePoints.toFixed(2)} đ`;
+            document.getElementById("result-p1-stats").textContent = `${p1Correct} / ${activeQuestionsP1.length} câu`;
+            document.getElementById("result-p2-stats").textContent = `${p2SubCorrect} / ${activeQuestionsP2.length * 4} ý`;
+            document.getElementById("result-time-taken").textContent = formatTime(state.elapsedSeconds);
+
+            const wrongCount = (state.wrongIds || []).length;
+            document.getElementById("wrong-count-label").textContent = wrongCount;
+            const retryWrongBtn = document.getElementById("retry-wrong-btn");
+            if (wrongCount === 0) {
+                retryWrongBtn.classList.add("hidden");
+            } else {
+                retryWrongBtn.classList.remove("hidden");
+            }
+        }
+
+        function filterViewAfterSubmit() {
+            state.viewOnlyWrongAfterSubmit = !state.viewOnlyWrongAfterSubmit;
+            const btn = document.getElementById("toggle-filter-wrong-btn");
+            if (state.viewOnlyWrongAfterSubmit) {
+                btn.innerHTML = `<i data-lucide="eye" class="w-4 h-4 text-brand-600"></i><span>Hiện tất cả câu</span>`;
+                btn.classList.add("border-brand-500", "bg-brand-50", "text-brand-800");
+            } else {
+                btn.innerHTML = `<i data-lucide="filter" class="w-4 h-4 text-gray-500"></i><span>Chỉ hiện câu sai</span>`;
+                btn.classList.remove("border-brand-500", "bg-brand-50", "text-brand-800");
+            }
+            renderQuestions();
+            lucide.createIcons();
+        }
+
+        function retryWrongQuestions() {
+            if (!state.wrongIds || state.wrongIds.length === 0) return;
+            // Clear answers only for wrong questions
+            state.wrongIds.forEach(id => {
+                delete state.answers[id];
+            });
+            state.onlyWrongFilter = true;
+            state.viewOnlyWrongAfterSubmit = false;
+            state.submitted = false;
+            state.elapsedSeconds = 0;
+            saveState();
+            startTimer();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // =========================================================================
+        // 9. FILTERING, SHUFFLING & RESETTING ACTIONS
+        // =========================================================================
+        function applyQuickFilter() {
+            const newTopic = document.getElementById("quick-topic-select").value;
+            const newMode = document.getElementById("quick-mode-select").value;
+
+            state.topicFilter = newTopic;
+            state.mode = newMode;
+            state.onlyWrongFilter = false;
+            state.viewOnlyWrongAfterSubmit = false;
+            saveState();
+            renderAll();
+        }
+
+        function applyModalConfig() {
+            const newTopic = document.getElementById("modal-topic-select").value;
+            const newMode = document.getElementById("modal-mode-select").value;
+            const newShuffleQ = document.getElementById("modal-shuffle-q").checked;
+            const newShuffleOpt = document.getElementById("modal-shuffle-opt").checked;
+
+            const needShuffle = (newShuffleQ && !state.shuffleQ) || (newShuffleOpt && !state.shuffleOpt);
+
+            state.topicFilter = newTopic;
+            state.mode = newMode;
+            state.shuffleQ = newShuffleQ;
+            state.shuffleOpt = newShuffleOpt;
+            state.onlyWrongFilter = false;
+            state.viewOnlyWrongAfterSubmit = false;
+
+            if (newShuffleQ) {
+                state.p1Order = shuffleArray(PART1_DATA.map(q => q.id));
+                state.p2Order = shuffleArray(PART2_DATA.map(q => q.id));
+            } else {
+                state.p1Order = PART1_DATA.map(q => q.id);
+                state.p2Order = PART2_DATA.map(q => q.id);
+            }
+
+            if (newShuffleOpt) {
+                PART1_DATA.forEach(q => {
+                    state.optOrders[q.id] = shuffleArray([0, 1, 2, 3]);
+                });
+            } else {
+                PART1_DATA.forEach(q => {
+                    state.optOrders[q.id] = [0, 1, 2, 3];
+                });
+            }
+
+            toggleConfigModal(false);
+            saveState();
+            renderAll();
+        }
+
+        function shuffleAndRestart() {
+            openDialog({
+                title: "Trộn đề & Làm bài mới?",
+                message: "Thứ tự câu hỏi và các đáp án A, B, C, D sẽ được xáo trộn ngẫu nhiên, đồng thời xóa bài làm hiện tại. Bạn muốn tiếp tục?",
+                confirmText: "Trộn đề ngay",
+                showCancel: true,
+                onConfirm: () => {
+                    state.shuffleQ = true;
+                    state.shuffleOpt = true;
+                    state.onlyWrongFilter = false;
+                    state.viewOnlyWrongAfterSubmit = false;
+                    state.submitted = false;
+                    state.answers = {};
+                    state.elapsedSeconds = 0;
+                    state.p1Order = shuffleArray(PART1_DATA.map(q => q.id));
+                    state.p2Order = shuffleArray(PART2_DATA.map(q => q.id));
+                    PART1_DATA.forEach(q => {
+                        state.optOrders[q.id] = shuffleArray([0, 1, 2, 3]);
+                    });
+                    saveState();
+                    startTimer();
+                    renderAll();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+            });
+        }
+
+        function confirmResetAll() {
+            openDialog({
+                title: "Làm lại bài từ đầu?",
+                message: "Toàn bộ đáp án đã chọn và thời gian làm bài hiện tại sẽ được đặt lại về 0.",
+                confirmText: "Xóa & Làm lại",
+                isDanger: true,
+                showCancel: true,
+                onConfirm: () => {
+                    state.answers = {};
+                    state.submitted = false;
+                    state.onlyWrongFilter = false;
+                    state.viewOnlyWrongAfterSubmit = false;
+                    state.elapsedSeconds = 0;
+                    saveState();
+                    startTimer();
+                    renderAll();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+            });
+        }
+
+        function resetFilterToAll() {
+            state.topicFilter = "all";
+            state.onlyWrongFilter = false;
+            state.viewOnlyWrongAfterSubmit = false;
+            saveState();
+            renderAll();
+        }
+
+        // =========================================================================
+        // 10. INITIALIZE APP ON WINDOW LOAD
+        // =========================================================================
+        window.onload = function () {
+            loadState();
+            renderAll();
+            startTimer();
+        };
+    </script>
+</body>
+</html>
